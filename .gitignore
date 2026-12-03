@@ -29,3 +29,11 @@ Thumbs.db
 # Vite
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# Open Workshop : vos plans (miroir du pont agent) et vos photos de releve restent sur votre machine
+/plans/*.json
+/releves/
+# Notes personnelles locales (consignes d'agent propres a une personne, notes de travail)
+CLAUDE.local.md
+/notes-perso/
+/tests/atelier/perso/

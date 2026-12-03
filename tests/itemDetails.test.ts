@@ -169,11 +169,12 @@ it('preserves legacy and unknown snapshot fields in the shared-attachment codec'
   expect(readSnapshotStorage(JSON.stringify([noPhotos]))).toEqual([noPhotos]);
   expect(readSnapshotStorage(writeSnapshotStorage([legacy, noPhotos]))).toEqual([legacy, noPhotos]);
 });
+// Atelier : 200 refs (et non 80) depuis que le plafond des versions est passe a 384 Mo (ATELIER_HOOKS.md).
 it('bounds attachment expansion before hydrating a crafted pooled history', () => {
   const project = state(); project.projectPackage!.assets = {};
   const packed = { format: 'openplan3d-history', version: 2, assets: { a0: 'A'.repeat(2 * 1024 * 1024) },
     snapshots: [{ snapshot: { timestamp: 1, description: 'Unsafe fanout', data: JSON.stringify(project) },
-      assetRefs: Object.fromEntries(Array.from({ length: 80 }, (_, i) => [`assets/${i}.png`, 'a0'])) }] };
+      assetRefs: Object.fromEntries(Array.from({ length: 200 }, (_, i) => [`assets/${i}.png`, 'a0'])) }] };
   expect(() => readSnapshotStorage(JSON.stringify(packed))).toThrow(/could not be read/);
 });
 it('reads actual Swift changes and clears back into the web metadata controls', () => {

@@ -126,6 +126,22 @@ export function createPlacedFurnitureModel(item: FurnitureItem, onLoaded?: (mode
   const model = item.customModelId ? createProjectFurniture(item, definition, project, onLoaded, depth) : createFurnitureModelWithGLB(item.catalogId, definition, onLoaded, {
     color: item.color, material: item.material, depthOffset: depth,
   });
+  placeFurnitureModel(model, item);
+  return model;
+}
+
+/** Atelier : cle de reutilisation d'un meuble deja construit dans la scene 3D. Tout ce qui change sa forme y entre
+ * (le meuble sans sa pose, son decalage de profondeur, la definition et la source de son modele personnalise) ; la
+ * pose (position, rotation, echelle) se reapplique avec placeFurnitureModel. Voir ATELIER_HOOKS.md. */
+export function furnitureReuseKey(item: FurnitureItem, project?: Project, depth?: DepthOffset): { key: string; source: unknown } {
+  const { position: _p, rotation: _r, scale: _s, ...shape } = item;
+  const custom = item.customModelId ? project?.customModels?.find(model => model.id === item.customModelId) : undefined;
+  const source = custom ? project?.projectPackage?.assets[`assets/${custom.assetName}`] : undefined;
+  return { key: JSON.stringify([shape, depth ?? null, custom ?? null]), source };
+}
+
+/** Pose d'un meuble construit (position, orientation, echelle) d'apres le meuble du plan. */
+export function placeFurnitureModel(model: THREE.Group, item: FurnitureItem) {
   model.position.set(item.position.x, placedFurnitureY(item), item.position.y);
   model.rotation.y = -item.rotation * Math.PI / 180;
   // The plan's Y scale is world Z; height uses the saved Z magnitude.

@@ -14,7 +14,9 @@ function text(value: unknown, limit: number, name: string) {
 export function validateCustomModelDefinitions(value: unknown, assets?: Record<string, string>): Set<string> {
   const ids = new Set<string>();
   if (value === undefined) return ids;
-  if (!Array.isArray(value) || value.length > 64) fail('Use at most 64 model definitions per project.');
+  // Atelier : 256 au lieu de 64 (un meuble atelier = un modele ; le salon actuel en compte ~80). Le vrai garde-fou
+  // reste le budget d'octets du projet. Voir ATELIER_HOOKS.md.
+  if (!Array.isArray(value) || value.length > 256) fail('Use at most 256 model definitions per project.');
   for (const model of value) {
     if (!object(model)) fail('A model definition must be an object.');
     text(model.id, 128, 'model ID'); text(model.name, 256, 'model name');

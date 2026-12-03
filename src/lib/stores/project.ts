@@ -88,6 +88,51 @@ function pushHistory(stack: UndoEntry[], entry: UndoEntry) {
   // the latest step, even for an existing project larger than this budget.
   let bytes = stack.reduce((sum, item) => sum + item.state.length * 2, 0);
   while (stack.length > 1 && (stack.length > 50 || bytes > 32 * 1024 * 1024)) bytes -= stack.shift()!.state.length * 2;
+  pruneHistoryAssets();
+}
+
+// Atelier : historique d'annulation sans les modeles 3D embarques. Les pieces jointes `assets/model-<sha256>.glb` sont
+// nommees par leur contenu ; l'historique les remplace par une reference courte et garde la chaine d'origine ici
+// (meme chaine, pas de copie). Sans cela, chaque image d'un glisser serialisait deux fois tout le projet (16 Mo pour
+// le salon actuel : ~110 ms par mouvement) et l'historique ne tenait qu'un pas. Voir ATELIER_HOOKS.md.
+const HISTORY_ASSET = /^assets\/model-[a-f0-9]{64}\.glb$/;
+const HISTORY_REF = 'atelier-asset-ref:';
+const historyAssets = new Map<string, string>();
+function historyRef(key: string, value: string) {
+  const middle = value.length >> 1;
+  return `${HISTORY_REF}${key}:${value.length}:${value.slice(0, 16)}${value.slice(middle, middle + 16)}${value.slice(-16)}`;
+}
+/** JSON d'un etat d'historique : le projet, ses modeles embarques remplaces par des references. */
+function historyJson(project: Project): string {
+  const assets = project.projectPackage?.assets;
+  if (!assets) return JSON.stringify(project);
+  let light: Record<string, string> | undefined;
+  for (const [key, value] of Object.entries(assets)) {
+    if (typeof value !== 'string' || value.length < 1024 || !HISTORY_ASSET.test(key)) continue;
+    const ref = historyRef(key, value);
+    historyAssets.set(ref, value);
+    (light ??= { ...assets })[key] = ref;
+  }
+  return JSON.stringify(light ? { ...project, projectPackage: { ...project.projectPackage!, assets: light } } : project);
+}
+/** Projet d'un etat d'historique, modeles embarques remis en place. */
+function historyProject(state: string): Project {
+  const project = JSON.parse(state) as Project;
+  const assets = project.projectPackage?.assets;
+  if (assets) for (const [key, value] of Object.entries(assets)) {
+    if (typeof value === 'string' && value.startsWith(HISTORY_REF)) assets[key] = historyAssets.get(value) ?? value;
+  }
+  return project;
+}
+/** Oublie les modeles qu'aucun etat d'historique ne reference plus (les references vivantes sont gardees). */
+function pruneHistoryAssets() {
+  if (historyAssets.size < 256) return;
+  const live = new Set<string>();
+  const pattern = new RegExp(`${HISTORY_REF}[^"]+`, 'g');
+  for (const state of [...undoStack, ...redoStack].map(entry => entry.state).concat(undoGroupSnapshot ?? [])) {
+    for (const match of state.matchAll(pattern)) live.add(match[0]);
+  }
+  for (const ref of [...historyAssets.keys()]) if (!live.has(ref)) historyAssets.delete(ref);
 }
 
 /** Reactive store exposing undo history for the UndoHistoryPanel */
@@ -133,7 +178,7 @@ let undoGroupDepth = 0;
 export function beginUndoGroup() {
   if (undoGroupDepth === 0) {
     const p = get(currentProject);
-    undoGroupSnapshot = p ? JSON.stringify(p) : null;
+    undoGroupSnapshot = p ? historyJson(p) : null;
     undoGroupUpdatedAt = p?.updatedAt;
     undoGroupSelection = captureSelection();
   }
@@ -154,7 +199,7 @@ export function endUndoGroup(description?: string) {
     resetCoalescing();
     const project = get(currentProject);
     // Drag frames bump updatedAt; only changed content earns an entry and discards Redo.
-    if (before !== null && project && JSON.stringify({ ...project, updatedAt }) !== before) {
+    if (before !== null && project && historyJson({ ...project, updatedAt } as Project) !== before) {
       pushHistory(undoStack, { state: before, description: action, timestamp: Date.now(), selection });
       redoStack.length = 0;
       syncHistoryStore();
@@ -219,7 +264,7 @@ function snapshot(description?: string, coalesceKey?: string, state?: string) {
     redoStack.length = 0;
     return;
   }
-  pushHistory(undoStack, { state: state ?? JSON.stringify(p), description: description || _nextDescription || 'Edit', timestamp: now, selection: captureSelection() });
+  pushHistory(undoStack, { state: state ?? historyJson(p), description: description || _nextDescription || 'Edit', timestamp: now, selection: captureSelection() });
   redoStack.length = 0;
   _nextDescription = '';
   _lastCoalesceKey = coalesceKey ?? null;
@@ -270,7 +315,7 @@ function pruneFloorContext(project: Project) {
 
 /** Restore a history state with the selection recorded for it; entries without one keep the current selection, pruned. */
 function restoreHistoryProject(state: string, selection?: SelectionSnapshot) {
-  const project = reviveDates(JSON.parse(state));
+  const project = reviveDates(historyProject(state));
   if (get(currentProject)?.activeFloorId !== project.activeFloorId) clearFloorContext();
   currentProject.set(project);
   if (selection) {
@@ -285,7 +330,7 @@ export function undo() {
   const prev = undoStack.pop();
   if (!prev) return;
   const cur = get(currentProject);
-  if (cur) pushHistory(redoStack, { state: JSON.stringify(cur), description: prev.description, timestamp: prev.timestamp, selection: captureSelection() });
+  if (cur) pushHistory(redoStack, { state: historyJson(cur), description: prev.description, timestamp: prev.timestamp, selection: captureSelection() });
   restoreHistoryProject(prev.state, prev.selection);
   syncHistoryStore();
 }
@@ -295,7 +340,7 @@ export function redo() {
   const next = redoStack.pop();
   if (!next) return;
   const cur = get(currentProject);
-  if (cur) pushHistory(undoStack, { state: JSON.stringify(cur), description: next.description, timestamp: next.timestamp, selection: captureSelection() });
+  if (cur) pushHistory(undoStack, { state: historyJson(cur), description: next.description, timestamp: next.timestamp, selection: captureSelection() });
   restoreHistoryProject(next.state, next.selection);
   syncHistoryStore();
 }
@@ -312,7 +357,7 @@ export function jumpToUndoStep(targetIndex: number) {
   // Pair each redo state with the action that produced it, just as undo() does.
   // Publish only the final state rather than every intermediate project.
   const stepsBack = total - targetIndex;
-  let state = JSON.stringify(cur), selection: SelectionSnapshot | undefined = captureSelection();
+  let state = historyJson(cur), selection: SelectionSnapshot | undefined = captureSelection();
   for (let i = 0; i < stepsBack; i++) {
     const entry = undoStack.pop()!;
     pushHistory(redoStack, { state, description: entry.description, timestamp: entry.timestamp, selection });
@@ -328,9 +373,9 @@ function mutate(fn: (floor: Floor) => void, description?: string, coalesceKey?: 
   const p = get(currentProject);
   const floor = p?.floors.find((f) => f.id === p.activeFloorId);
   if (!p || !floor) return;
-  const before = JSON.stringify(p);
+  const before = historyJson(p);
   fn(floor);
-  if (JSON.stringify(p) === before) return;
+  if (historyJson(p) === before) return;
   snapshot(description, coalesceKey, before);
   p.updatedAt = new Date();
   currentProject.set({ ...p });
@@ -884,7 +929,7 @@ export function updateFurniture(id: string, updates: Partial<FurnitureItem>) {
 export function commitItemDetails(expected: Project, next: Project, description: string, coalesceKey?: string) {
   if (get(currentProject) !== expected || next.id !== expected.id) throw new Error('The project changed while the photo was being prepared. Select the photo again.');
   const valid = readProject(next);
-  if (JSON.stringify(expected) === JSON.stringify(valid)) return;
+  if (historyJson(expected) === historyJson(valid)) return;
   snapshot(description, coalesceKey);
   valid.updatedAt = new Date();
   currentProject.set(valid);
@@ -902,12 +947,28 @@ export function applyExternalProject(next: Project, description = 'Agent edit'):
   if (next.id !== current.id) throw new Error('The edit is for a different project than the one open.');
   const valid = readProject(next);
   if (valid.floors.some(f => f.id === current.activeFloorId)) valid.activeFloorId = current.activeFloorId;
-  if (JSON.stringify({ ...valid, updatedAt: current.updatedAt }) === JSON.stringify(current)) return false;
+  if (historyJson({ ...valid, updatedAt: current.updatedAt }) === historyJson(current)) return false;
   snapshot(description);
   resetCoalescing();
   valid.updatedAt = new Date();
   currentProject.set(reviveDates(valid));
   pruneFloorContext(valid);
+  return true;
+}
+
+/**
+ * Atelier Appart : remplace le projet ouvert par un etat derive de lui-meme (modele 3D d'un meuble atelier
+ * regenere) sans etape d'annulation : l'Annuler de la modification d'origine retire aussi son modele, sans boucle.
+ * Ne fait rien (false) si le projet a change depuis `expected`. Appeler via afterUndoGroup().
+ */
+export function applyDerivedProject(expected: Project, next: Project): boolean {
+  if (undoGroupDepth > 0) throw new Error('A derived edit cannot land inside an undo group; queue it with afterUndoGroup().');
+  if (get(currentProject) !== expected || next.id !== expected.id) return false;
+  const valid = readProject(next);
+  if (valid.floors.some(f => f.id === expected.activeFloorId)) valid.activeFloorId = expected.activeFloorId;
+  if (historyJson({ ...valid, updatedAt: expected.updatedAt }) === historyJson(expected)) return false;
+  valid.updatedAt = new Date();
+  currentProject.set(reviveDates(valid));
   return true;
 }
 

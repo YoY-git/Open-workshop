@@ -1,0 +1,147 @@
+{
+ "shelfBracketMaxSpacing": {
+  "value": 600,
+  "unit": "mm",
+  "source": "https://www.castorama.fr/idees-et-conseils/comment-monter-une-etagere-sur-equerres/CF_CPRD_npcart_100396.art",
+  "date": "2026-11-25",
+  "verified": true,
+  "note": "etagere melamine/agglomere 18 mm: 60 cm d'entraxe maximum (Castorama, guide). Foyer-et-jardin.fr donne aussi 60 cm pour plan de travail. Charge lourde: viser 50 cm (blogs, verified false); un debord de plus d'1/5 de l'entraxe fait plonger les extremites (forum/blog, verified false); equerre = ~2/3 de la profondeur de tablette"
+ },
+ "worktopOverhangUnsupported": {
+  "value": 250,
+  "unit": "mm",
+  "source": "https://foyer-et-jardin.fr/amenagement-interieur-et-equipement/debord-plan-de-travail/",
+  "date": "2026-11-25",
+  "verified": false,
+  "note": "stratifie 38 mm: ~25 cm de debord sans support (tableau du guide, approximatif); au-dela de ~40 cm: pieds/jambes de force; equerres tous les 60 cm. Forums (forumconstruire.com) tolerent ~300 mm pour les plans denses 38/39 mm: non verifie fabricant; verifier la fiche du fabricant du plan"
+ },
+ "barHeight": {
+  "value": 1100,
+  "unit": "mm",
+  "source": "https://latelier-typodeco.com/hauteur-bar-mesures/",
+  "date": "2026-11-25",
+  "verified": false,
+  "note": "hauteur de bar usuelle 1050-1100 mm (1100-1150 pour bar haut; 900 pour snacking); tabouret assise 750-800 mm pour comptoir 1050-1100; ecart plateau-assise 250-300 mm. Guide deco non normatif (page lue directement mais blog)"
+ },
+ "barKneeOverhang": {
+  "value": 300,
+  "unit": "mm",
+  "source": "https://latelier-typodeco.com/hauteur-bar-mesures/",
+  "date": "2026-11-25",
+  "verified": false,
+  "note": "retombee de genoux: 250 mm minimum, ~300 mm pour le confort; foyer-et-jardin.fr indique ~200 mm suffisants a hauteur de bar 1100. Profondeur de comptoir de snacking 400 mm minimum, 500-600 mm pour de vrais repas (recherche web, non lu sur page). Retrancher l'epaisseur de tout tablier sous le plateau"
+ },
+ "kitchenCounterHeight": {
+  "value": 900,
+  "unit": "mm",
+  "source": "https://habitat-studio.fr/ressources/hauteurs-cuisine/",
+  "date": "2026-11-25",
+  "verified": false,
+  "note": "EN 1116 (cite par habitat-studio): plan de travail fixe a 850, 900 ou 950 mm; 900 = le plus courant; 900-930 mm selon batipole.com (convention fabricant, aucun texte reglementaire; page lue directement mais source secondaire)"
+ },
+ "baseCabinetDepth": {
+  "value": 560,
+  "unit": "mm",
+  "source": "https://www.batipole.com/actualites/hauteur-du-plan-de-travail-les-vraies-cotes-dune-cuisine",
+  "date": "2026-11-25",
+  "verified": false,
+  "note": "caisson bas 560-580 mm (jusqu'a 600 hors tout) d'apres recherche web non rattachee a une page precise: a confirmer. Lu directement: plan de travail 600 mm = profondeur de caisson + debord avant (batipole); EN 1116: profondeur de plan de travail 600 mm minimum (habitat-studio)"
+ },
+ "toeKickHeight": {
+  "value": 100,
+  "unit": "mm",
+  "source": "https://habitat-studio.fr/ressources/hauteurs-cuisine/",
+  "date": "2026-11-25",
+  "verified": false,
+  "note": "EN 1116 (cite par habitat-studio): plinthe 80 mm minimum; usage courant 100-150 mm selon fabricants (recherche web, non lu sur page); hauteur de caisson bas 850 mm (batipole)"
+ },
+ "shelfBracketEdge": {
+  "value": 100,
+  "unit": "mm",
+  "source": "choix de conception, non source",
+  "date": "2026-11-25",
+  "verified": false,
+  "note": "distance de l'axe des equerres d'extremite au bout de la tablette"
+ },
+ "hingesPerDoorHeight": {
+  "thresholds": [
+   {
+    "maxHeight": 750,
+    "hinges": 2
+   },
+   {
+    "maxHeight": 1500,
+    "hinges": 3
+   },
+   {
+    "maxHeight": 2100,
+    "hinges": 4
+   },
+   {
+    "maxHeight": 2500,
+    "hinges": 5
+   }
+  ],
+  "source": "https://d2.blum.com/services/BEC003/ka160-kp-010_ka_dok_bau_$sfr_$aof_$v6.pdf",
+  "date": "2026-11-25",
+  "verified": true,
+  "note": "Blum catalogue 2024/2025 p.718 (Planification, Nombre de charnieres): graphique lu visuellement, seuils approximatifs (+-50 mm), valables pour une largeur de face de 600 mm; le nombre depend aussi du poids de la face FG. Des blogs donnent 900/1600/2000/2400 mm (verified false, plus genereux que Blum: preferer la regle Blum). Pour une bonne stabilite, entraxe entre charnieres le plus grand possible"
+ },
+ "palletEur": {
+  "length": 1200,
+  "width": 800,
+  "height": 144,
+  "detail": {
+   "lengthMm": 1200,
+   "widthMm": 800,
+   "heightMm": 144,
+   "toleranceMm": 3,
+   "weightKg": 25,
+   "safeWorkingLoadKg": 1500,
+   "maxStackedBottomLoadKg": 5500,
+   "boardsTotal": 11,
+   "blocksTotal": 9,
+   "nailsTotal": 78,
+   "blockHeightMm": 100,
+   "boardThicknessMm": "22-24 (cross/stringer boards up to 25)",
+   "widthsOfficialMm": {
+    "wide": 145,
+    "narrow": 100,
+    "tolerance": 3
+   },
+   "topDeck": {
+    "count": 5,
+    "boards": "3 x 1200x145x22 + 2 x 1200x100x22 (third party)"
+   },
+   "bottomDeck": {
+    "count": 3,
+    "boards": "1200x100x22, chanfreinees (third party; une source met une planche centrale 145)"
+   },
+   "crossBoards": {
+    "count": 3,
+    "boards": "800x145x22 (third party)"
+   },
+   "blocks": {
+    "count": 9,
+    "cornerAndEdge": "145x100x78 (third party)",
+    "centre": "145x145x78 (third party)"
+   }
+  },
+  "source": "https://www.epal-pallets.org/fileadmin/user_upload/ntg_package/images/Produktdownloads/Produktdatenbla__tter/GB/230309_EPAL_Produktdatenblatt_GB.pdf",
+  "date": "2026-11-25",
+  "verified": true,
+  "note": "verified:true pour: 1200x800x144 mm, ~25 kg, 1500 kg, 11 planches, 9 blocs, 78 clous, tolerance +-3 mm, largeurs 145/100 mm +-3, hauteur de bloc 100 mm (fiche officielle EPAL PB 05/2025, plan de cotes). Detail planche par planche et dimensions de bloc (145x100x78, 145x145x78): NON verifie officiellement (tiers: https://tamepalpallets.com/en/standards/euro-pallet-epal.html, https://www.repackify.com/resources/guides/dimensions/pallets, mecalux; incoherences entre sources) -> a consulter dans les EPAL Technical Regulations. Selon EPAL, les planches de fond sont chanfreinees; le chevron/planche de liaison ne peut etre en peuplier ni avoir d'aubier/ecorce (tamepal)"
+ },
+ "palletMarkings": {
+  "value": {
+   "HT": "Heat Treatment (traitement thermique, coeur du bois >= 56 C pendant >= 30 min)",
+   "MB": "Methyl Bromide (fumigation au bromure de methyle)",
+   "EPAL": "palettes EPAL neuves = HT (ISPM 15) depuis 2010; MB interdit"
+  },
+  "unit": "text",
+  "source": "https://en.wikipedia.org/wiki/ISPM_15",
+  "verified": true,
+  "note": "HT/MB lu sur Wikipedia ISPM 15 (secondaire). EPAL officiel (https://www.epal-pallets.org/eu-en/load-carriers/epal-euro-pallet): marquage IPPC + code pays + n producteur + HT sur le bloc central, bromure de methyle interdit; fiche officielle EPAL confirme 'HT (Heat Treatment)'. Conseil: ne jamais bruler/reutiliser en meuble interieur une palette MB (blog, verified false)",
+  "date": "2026-11-25"
+ }
+}

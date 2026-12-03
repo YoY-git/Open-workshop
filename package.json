@@ -24,12 +24,17 @@
 		"benchmark:fixtures": "node tooling/render-fixtures.mjs",
 		"catalog:manifest": "node tooling/catalog-manifest.mjs",
 		"catalog:check": "node tooling/catalog-manifest.mjs --check",
-		"build:render-lab": "vite build --config tooling/render-lab-site/vite.config.ts"
+		"build:render-lab": "vite build --config tooling/render-lab-site/vite.config.ts",
+		"atelier": "node tooling/atelier-dev.mjs",
+		"atelier:dev": "node tooling/atelier-dev.mjs",
+		"build:pages": "node tooling/atelier-pages.mjs",
+		"atelier:fiche": "node tooling/atelier-fiche.mjs"
 	},
 	"devDependencies": {
 		"@playwright/test": "1.63.0",
 		"@sveltejs/adapter-auto": "^7.0.0",
 		"@sveltejs/adapter-node": "^5.5.7",
+		"@sveltejs/adapter-static": "^3.0.11",
 		"@sveltejs/kit": "^2.70.3",
 		"@sveltejs/vite-plugin-svelte": "^6.2.4",
 		"@tailwindcss/vite": "^4.1.18",

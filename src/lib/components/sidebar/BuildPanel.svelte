@@ -20,6 +20,8 @@
   import type { FurnitureDef } from '$lib/utils/furnitureCatalog';
   import FurnitureThumbnail from './FurnitureThumbnail.svelte';
   import CustomModelPanel from './CustomModelPanel.svelte';
+  import AtelierPanel from '$lib/components/atelier/AtelierPanel.svelte';
+  import LibraryPanel from '$lib/components/atelier/LibraryPanel.svelte';
   import { createProjectFromRoomPlan, extractRoomJsonFromZip, importRoomPlanFloors, interchangeStateFromRoomPlan, roomPlanImportOptions, roomPlanStoryIndices, validateRoomPlan, ORTHO_VERSION } from '$lib/utils/roomplanImport';
   import { addRoomPlanFloorToFloor, addRoomPlanFloorsToProject, currentProject, selectImportedElements } from '$lib/stores/project';
   import { orderedFloors } from '$lib/utils/floors';
@@ -34,7 +36,7 @@
   let unsupportedImage = $state(false);
 
   // AreaSummaryPanel moved to top bar dialog
-  let activeTab = $state<'draw' | 'rooms' | 'objects'>('draw');
+  let activeTab = $state<'draw' | 'rooms' | 'objects' | 'atelier' | 'library'>('draw');
   let constructionOpen = $state(true);
   let selectedCategory = $state<string>('All');
   // RoomPlan import dialog state
@@ -411,6 +413,14 @@
       class="flex-1 py-2.5 text-xs font-semibold uppercase tracking-wide {activeTab === 'objects' ? 'text-slate-800 border-b-2 border-blue-500 bg-blue-50' : 'text-gray-500 hover:text-gray-700'}"
       onclick={() => activeTab = 'objects'}
     >{$t('buildTools.objects')}</button>
+    <button
+      class="flex-1 py-2.5 text-xs font-semibold uppercase tracking-wide {activeTab === 'atelier' ? 'text-slate-800 border-b-2 border-blue-500 bg-blue-50' : 'text-gray-500 hover:text-gray-700'}"
+      onclick={() => activeTab = 'atelier'}
+    >Atelier</button>
+    <button
+      class="flex-1 py-2.5 text-xs font-semibold uppercase tracking-wide {activeTab === 'library' ? 'text-slate-800 border-b-2 border-blue-500 bg-blue-50' : 'text-gray-500 hover:text-gray-700'}"
+      onclick={() => activeTab = 'library'} title="Mes meubles"
+    >🛋️</button>
   </div>
 
   <div class="flex-1 overflow-y-auto p-3">
@@ -653,6 +663,12 @@
           {/each}
         </div>
       </div>
+
+    {:else if activeTab === 'atelier'}
+      <AtelierPanel />
+
+    {:else if activeTab === 'library'}
+      <LibraryPanel />
 
     {:else if activeTab === 'objects'}
       <div class="space-y-2">

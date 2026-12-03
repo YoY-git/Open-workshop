@@ -53,7 +53,8 @@ export function reconcileNativeClose(event: Event, keep: boolean, onclose?: () =
 /** Inert background elements still have window/document keyboard listeners.
  * Check before handling editor shortcuts, including capture-phase listeners. */
 export function hasOpenModal(): boolean {
-  return typeof document !== 'undefined' && document.querySelector('dialog[open]') !== null;
+  return typeof document !== 'undefined' &&
+    (document.querySelector('dialog[open]') !== null || document.querySelector('[role="dialog"][aria-modal="true"]') !== null);
 }
 
 /** Non-modal popups close themselves on Escape, so editor-wide Escape handlers that run

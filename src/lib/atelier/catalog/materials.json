@@ -1,0 +1,16 @@
+[
+  {"id":"chipboard-melamine-18","name":"Agglomere melamine blanc 18 mm","kind":"panel","thickness":18,"color":"#f2f0eb","outdoor":false},
+  {"id":"plywood-18","name":"Contreplaque 18 mm","kind":"panel","thickness":18,"color":"#d9b98a","outdoor":false},
+  {"id":"mdf-18","name":"MDF 18 mm","kind":"panel","thickness":18,"color":"#b8946a","outdoor":false},
+  {"id":"hardboard-3","name":"Panneau de fibres dur 3 mm (dos)","kind":"panel","thickness":3,"color":"#8a6a4a","outdoor":false},
+  {"id":"plywood-5","name":"Contreplaque 5 mm","kind":"panel","thickness":5,"color":"#dcc097","outdoor":false},
+  {"id":"plywood-ext-15","name":"Contreplaque exterieur 15 mm","kind":"panel","thickness":15,"color":"#c99a6b","outdoor":true},
+  {"id":"plywood-ext-18","name":"Contreplaque exterieur 18 mm","kind":"panel","thickness":18,"color":"#c99a6b","outdoor":true},
+  {"id":"worktop-38","name":"Plan de travail stratifie 38 mm","kind":"panel","thickness":38,"color":"#d8d2c4","outdoor":false},
+  {"id":"pallet-wood","name":"Bois de palette (recuperation)","kind":"board","thickness":22,"color":"#c2a47a","outdoor":true},
+  {"id":"steel","name":"Acier (equerres, pieds)","kind":"metal","thickness":3,"color":"#8c8f94","outdoor":true},
+  {"id":"batten-treated-c3-36x36","name":"Tasseau traite autoclave classe III 36 x 36","kind":"batten","thickness":36,"width":36,"color":"#b9a37a","outdoor":true,"treated":true},
+  {"id":"pe-tarp","name":"Bache polyethylene","kind":"synthetic","thickness":2,"color":"#6b4a2e","outdoor":true},
+  {"id":"pp-plastic","name":"Plastique polypropylene (patins)","kind":"synthetic","thickness":5,"color":"#5a3d2b","outdoor":true},
+  {"id":"surveyed","name":"Objet existant (releve)","kind":"synthetic","thickness":1,"color":"#d1d5db","outdoor":false}
+]

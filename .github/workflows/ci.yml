@@ -1,9 +1,9 @@
 name: Web checks
 
+# Open Workshop : suite complete d'openPlan3D (navigateurs, benchmarks), lancee a la demande ; la publication et les
+# tests unitaires sont dans pages.yml.
 on:
-  push:
-    branches: [main]
-  pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read

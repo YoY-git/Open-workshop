@@ -10,9 +10,9 @@
   import { openAISettings, setOpenAIModel } from '$lib/stores/aiKeys';
   import { generateOpenAIRenderImage, validateOpenAIConfig, getEffectiveModel, normalizeBaseUrl } from '$lib/utils/openaiClient';
   import OpenAIModelPicker from '$lib/components/ai/OpenAIModelPicker.svelte';
-  import { activeFloor, currentProject, selectedElementId } from '$lib/stores/project';
+  import { activeFloor, beginUndoGroup, currentProject, endUndoGroup, redo, rotateFurniture, selectedElementId, undo, updateFurniture } from '$lib/stores/project';
   import { triggerTip } from '$lib/stores/onboarding.svelte';
-  import type { Floor, Wall, Door, Window as Win, Stair, Point } from '$lib/models/types';
+  import type { Floor, Wall, Door, Window as Win, Stair, Point, FurnitureItem } from '$lib/models/types';
   import { getWallStartHeight, getWallEndHeight } from '$lib/models/types';
   import { wallColors, type WallColor } from '$lib/utils/materials';
   import { projectSettings, formatArea } from '$lib/stores/settings';
@@ -39,10 +39,16 @@
   import type { FurnitureDef } from '$lib/utils/furnitureCatalog';
   import { createWallHighlight } from '$lib/utils/wallHighlight';
   import { applyWallXray } from '$lib/utils/wallXray';
+  import { isFurnitureShown, settleOnSurface, type LibraryFields } from '$lib/atelier/library';
+  import { getEntry } from '$lib/atelier/library/entries';
+  import { furnitureKeyAction, historyKeyAction, pickedFurnitureId, type FurnitureKeyAction } from '$lib/atelier/viewer/furniture3d';
+  import { isEditingField } from '$lib/utils/shortcuts';
+  import { carriedEntry, carriedPreview, duplicate, finishFurnitureGesture, placeLibraryEntry, putAway, selectFurniture, setHidden, setOrbitCenter } from '$lib/components/atelier/libraryActions';
+  import { createDollhouseFader, wallOutsides, wallParts, wallsToFade, type DollhouseWall, type PlanPoint, type WallSide } from '$lib/atelier/viewer/dollhouse';
   import { disposeModel } from '$lib/utils/furnitureModelResources';
   import { ownColorCanvasTexture, refreshBackgroundTexture } from '$lib/utils/viewerTextures';
   import { gpuName, rememberShadowsLost, shadowsSupported } from '$lib/utils/viewerShadows';
-  import { createFurnitureModelWithGLB, createPlacedFurnitureModel } from '$lib/utils/furnitureModelLoader';
+  import { createFurnitureModelWithGLB, createPlacedFurnitureModel, furnitureReuseKey, placeFurnitureModel } from '$lib/utils/furnitureModelLoader';
   import { placedFurnitureY } from '$lib/utils/furnitureElevation';
   import { addFurniture } from '$lib/stores/project';
   import { detectRooms, resolveRoomGeometry, getRoomPolygon, roomCentroid, roomLabelPosition } from '$lib/utils/roomDetection';
@@ -95,6 +101,12 @@
   let editMode = $state(false);
   // Wall transparency toggle
   let wallsTransparent = $state(false);
+  // Atelier : vue "maison de poupee" (murs entre la camera et les pieces estompes, le temps de
+  // chaque rendu orbital). Plan des murs calcule a la premiere image apres chaque reconstruction.
+  let dollhouseView = $state(false);
+  let dollhouse: { walls: DollhouseWall[]; rooms: PlanPoint[][]; sides: WallSide[]; parts: Map<string, THREE.Mesh[]> | null } | null = null;
+  const dollhouseFader = createDollhouseFader();
+  let dollhouseFaded = new Set<THREE.Object3D>();
   // Multi-floor stacking
   let showAllFloors = $state(false);
   // How the floors other than the active one are drawn while stacked (issue #130).
@@ -649,7 +661,9 @@
     if (cameraPlaced) cameraPreviewDirty = true;
   }
 
-  const WALL_THICKNESS = 15;
+  // Atelier Appart : epaisseur reelle (1 cm au plus fin) ; a 15 cm, une cloison de 10 cm debordait de 2,5 cm de
+  // chaque cote et recouvrait ce qui est pose contre sa face (credence, tableaux).
+  const WALL_THICKNESS = 1;
   const BASEBOARD_HEIGHT = 8;
 
   // Create a canvas-based floor texture
@@ -690,6 +704,15 @@
 
   function onKeyDown(event: KeyboardEvent) {
     if (hasOpenModal()) return;
+    // Atelier : Ctrl+Z / Ctrl+Y aussi dans la 3D (le plan 2D a ses raccourcis, demontes en 3D).
+    const history = !walkthroughMode && !event.defaultPrevented && !isEditingField(event.target) ? historyKeyAction(event) : null;
+    if (history) { event.preventDefault(); if (history === 'undo') undo(); else redo(); return; }
+    // Atelier : touches du meuble selectionne en 3D (Echap le deselectionne d'abord).
+    if (selectedFurniture3d && !walkthroughMode && !event.defaultPrevented && !isEditingField(event.target)) {
+      if (event.code === 'Escape') { selectedElementId.set(null); return; }
+      const action = furnitureKeyAction(event);
+      if (action) { event.preventDefault(); runFurnitureAction(selectedFurniture3d.id, action); return; }
+    }
     // ESC exits edit mode
     if (event.code === 'Escape' && editMode && !walkthroughMode) {
       if (furniturePlacementMode) {
@@ -849,6 +872,9 @@
     controls.minDistance = 1;
     // Mark dirty when orbit controls move the camera
     controls.addEventListener('change', markSceneDirty);
+    // Atelier : le bouton + de "Mes meubles" pose au centre de l'orbite (x, z de la 3D = x, y du plan, en cm).
+    controls.addEventListener('change', () => setOrbitCenter({ x: controls.target.x, y: controls.target.z }));
+    setOrbitCenter({ x: controls.target.x, y: controls.target.z });
 
     // Click-to-select walls via raycasting
     let pointerDownPos = { x: 0, y: 0 };
@@ -857,7 +883,7 @@
     });
     renderer.domElement.addEventListener('pointerup', (e) => {
       // Only select in edit mode, and only if mouse didn't move much (not a drag/orbit)
-      if (!editMode) return;
+      if (!editMode || furnitureClickTaken) return; // Atelier : clic deja pris par un meuble
       const dx = e.clientX - pointerDownPos.x;
       const dy = e.clientY - pointerDownPos.y;
       if (Math.hypot(dx, dy) > 5) return;
@@ -940,7 +966,8 @@
       // Translucent stacked floors are see-through for picking, as for selection and placement.
       const seeThrough = (o: THREE.Object3D) => o.userData.stackedFloor && otherFloorsStyle === 'translucent';
       const hit = raycaster.intersectObjects(wallGroup.children, true)
-        .find(i => !(i.object instanceof THREE.Sprite) && shown(i.object) && !seeThrough(i.object));
+        .find(i => !(i.object instanceof THREE.Sprite) && shown(i.object) && !seeThrough(i.object)
+          && !(dollhouseView && dollhouseFaded.has(i.object))); // Atelier : on vise a travers un mur estompe
       let point = hit?.point ?? null;
       if (!point) {
         // Off the model, the floor plane runs to the horizon: only orbit around ground near the plan.
@@ -1066,6 +1093,195 @@
     wallGroup = new THREE.Group();
     scene.add(wallGroup);
     return true;
+  }
+
+  /** Atelier : un meuble de "Mes meubles" glisse dans la 3D se pose la ou le pointeur vise le sol de l'etage actif. */
+  // Le meuble porte suit la souris en fantome translucide, pose sur la table ou le bar qu'il survole.
+  let libraryGhost: { entryId: string; model: THREE.Group } | null = null;
+  function removeLibraryGhost() {
+    if (!libraryGhost) return;
+    scene?.remove(libraryGhost.model);
+    libraryGhost.model.traverse(o => { if (o instanceof THREE.Mesh) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => m.dispose()); });
+    libraryGhost = null;
+    markSceneDirty();
+  }
+  function libraryFloorHit(e: DragEvent): THREE.Vector3 | null {
+    if (!renderer || !camera) return null;
+    const rect = renderer.domElement.getBoundingClientRect();
+    mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    raycaster.setFromCamera(mouse, camera);
+    const hit = new THREE.Vector3();
+    return activeFloorHit(hit) ? hit : null;
+  }
+  function onLibraryDragOver(e: DragEvent) {
+    if (!e.dataTransfer?.types.includes('application/o3d-type')) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'copy';
+    const entry = carriedEntry(), hit = entry ? libraryFloorHit(e) : null;
+    const preview = hit ? carriedPreview({ x: hit.x, y: hit.z }) : null;
+    if (!entry || !hit || !preview || !scene) { removeLibraryGhost(); return; }
+    if (libraryGhost?.entryId !== entry.id) {
+      removeLibraryGhost();
+      // Translucide, y compris le modele GLB qui arrive apres coup (materiaux clones une seule fois).
+      const ghostify = (group: THREE.Object3D) => group.traverse(o => {
+        if (!(o instanceof THREE.Mesh)) return;
+        const ghost = (m: THREE.Material) => m.userData.libraryGhost ? m
+          : Object.assign(m.clone(), { transparent: true, opacity: 0.55, depthWrite: false, userData: { libraryGhost: true } });
+        o.material = Array.isArray(o.material) ? o.material.map(ghost) : ghost(o.material);
+      });
+      const model = createPlacedFurnitureModel({ ...preview, position: { x: 0, y: 0 }, elevation: undefined },
+        () => { if (libraryGhost) ghostify(libraryGhost.model); markSceneDirty(); });
+      if (!model) return;
+      ghostify(model);
+      scene.add(model);
+      libraryGhost = { entryId: entry.id, model };
+    }
+    libraryGhost.model.position.set(hit.x, hit.y + placedFurnitureY(preview), hit.z);
+    markSceneDirty();
+  }
+  function onLibraryDragLeave(e: DragEvent) {
+    if (!container?.contains(e.relatedTarget as Node | null)) removeLibraryGhost();
+  }
+  function onLibraryDrop(e: DragEvent) {
+    removeLibraryGhost();
+    if (e.dataTransfer?.getData('application/o3d-type') !== 'atelier-library') return;
+    e.preventDefault();
+    const hit = libraryFloorHit(e);
+    if (hit) placeLibraryEntry(e.dataTransfer.getData('application/o3d-id'), { x: hit.x, y: hit.z });
+  }
+
+  /**
+   * Atelier : meubles manipules dans la 3D. Un clic sur un meuble le selectionne (encadre bleu, barre d'outils) ;
+   * appuyer sur le meuble selectionne et glisser le deplace sur le sol, pose sur la table ou le bar qu'il survole.
+   * Appuyer sur un meuble non selectionne garde l'orbite : tourner la vue depuis un canape ne le deplace pas.
+   */
+  type Item3d = FurnitureItem & LibraryFields;
+  let selectedFurniture3d = $state<Item3d | null>(null);
+  let selectionBox: THREE.BoxHelper | null = null;
+  let furnitureClickTaken = false;
+  let furniturePress: { id: string | null; x: number; y: number; pointerId: number; drag?: {
+    model: THREE.Object3D; item: Item3d; grab: { x: number; y: number }; start: THREE.Vector3; position?: { x: number; y: number };
+  } } | null = null;
+
+  const activeItem = (id: string | null) => (id ? (get(activeFloor)?.furniture.find(f => f.id === id) as Item3d | undefined) : undefined) ?? null;
+  const furnitureModel = (id: string) => wallGroup?.children.find(o => o.userData.furnitureId === id) ?? null;
+  const itemLabel = (it: Item3d) => getEntry(it.atelierLib)?.name ?? it.atelier?.name ?? getCatalogItem(it.catalogId)?.name ?? 'Meuble';
+
+  function refreshFurnitureSelection() {
+    if (selectionBox) {
+      scene?.remove(selectionBox);
+      selectionBox.geometry.dispose();
+      (selectionBox.material as THREE.Material).dispose();
+      selectionBox = null;
+    }
+    const item = activeItem(get(selectedElementId));
+    const model = item ? furnitureModel(item.id) : null;
+    selectedFurniture3d = model ? { ...item! } : null;
+    if (model && scene) {
+      selectionBox = new THREE.BoxHelper(model, 0x2563eb);
+      selectionBox.userData.renderExclude = true;
+      scene.add(selectionBox);
+    }
+    markSceneDirty();
+  }
+
+  function setPointer(e: PointerEvent) {
+    const rect = renderer.domElement.getBoundingClientRect();
+    mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    raycaster.setFromCamera(mouse, camera);
+  }
+
+  function pickFurniture(e: PointerEvent): string | null {
+    setPointer(e);
+    const shown = (o: THREE.Object3D | null): boolean => !o || (o.visible && !o.userData.renderExclude && shown(o.parent));
+    const skip = (o: THREE.Object3D) => o instanceof THREE.Sprite || !shown(o)
+      || (o.userData.stackedFloor && otherFloorsStyle === 'translucent') || (dollhouseView && dollhouseFaded.has(o));
+    return pickedFurnitureId(raycaster.intersectObjects(wallGroup.children, true), skip);
+  }
+
+  function onFurniturePointerDown(e: PointerEvent) {
+    furniturePress = null;
+    if (e.button !== 0 || e.target !== renderer?.domElement || walkthroughMode || cameraPlacementMode || furniturePlacementMode) return;
+    const id = pickFurniture(e);
+    furniturePress = { id, x: e.clientX, y: e.clientY, pointerId: e.pointerId };
+    const item = activeItem(id);
+    if (!item || id !== get(selectedElementId) || item.locked) return;
+    const model = furnitureModel(item.id), hit = new THREE.Vector3();
+    if (!model || !activeFloorHit(hit)) return;
+    // Le meuble selectionne se porte : l'orbite ne recoit pas l'appui.
+    e.stopPropagation();
+    renderer.domElement.setPointerCapture(e.pointerId);
+    furniturePress.drag = { model, item, grab: { x: item.position.x - hit.x, y: item.position.y - hit.z }, start: model.position.clone() };
+  }
+
+  function onFurniturePointerMove(e: PointerEvent) {
+    const drag = furniturePress?.drag;
+    if (!drag || e.pointerId !== furniturePress!.pointerId) {
+      if (!furniturePress && selectedFurniture3d && renderer && e.target === renderer.domElement && !walkthroughMode) {
+        renderer.domElement.style.cursor = pickFurniture(e) === selectedFurniture3d.id ? 'grab' : (editMode ? 'crosshair' : '');
+      }
+      return;
+    }
+    if (!drag.position && Math.hypot(e.clientX - furniturePress!.x, e.clientY - furniturePress!.y) <= 4) return;
+    setPointer(e);
+    const hit = new THREE.Vector3();
+    if (!activeFloorHit(hit)) return;
+    const { item } = drag;
+    const position = { x: Math.round(hit.x + drag.grab.x), y: Math.round(hit.z + drag.grab.y) };
+    const moved = { ...item, position };
+    // En direct : le petit objet monte sur la surface qu'il survole, ou redescend au sol.
+    const lifted = { ...moved, ...(settleOnSurface(moved, get(activeFloor)?.furniture ?? []) ?? {}) };
+    drag.position = position;
+    drag.model.position.set(drag.start.x + position.x - item.position.x,
+      drag.start.y + placedFurnitureY(lifted) - placedFurnitureY(item), drag.start.z + position.y - item.position.y);
+    selectionBox?.update();
+    renderer.domElement.style.cursor = 'grabbing';
+    markSceneDirty();
+  }
+
+  function onFurniturePointerUp(e: PointerEvent) {
+    const press = furniturePress;
+    furnitureClickTaken = false;
+    if (!press || e.pointerId !== press.pointerId) return;
+    furniturePress = null;
+    const click = Math.hypot(e.clientX - press.x, e.clientY - press.y) <= 5;
+    if (press.drag) {
+      e.stopPropagation();
+      if (renderer.domElement.hasPointerCapture(e.pointerId)) renderer.domElement.releasePointerCapture(e.pointerId);
+      renderer.domElement.style.cursor = 'grab';
+      if (!press.drag.position) return;
+      const id = press.drag.item.id;
+      beginUndoGroup();
+      updateFurniture(id, { position: press.drag.position });
+      finishFurnitureGesture(id, null);
+      endUndoGroup('Moved furniture');
+      return;
+    }
+    if (!click) return;
+    if (press.id) {
+      // Le clic sur un meuble le selectionne, sans selectionner le mur derriere lui. Le relachement continue
+      // vers l'orbite, qui a recu l'appui : bloque, elle croirait le bouton encore enfonce et tournerait.
+      furnitureClickTaken = true;
+      selectFurniture(press.id);
+    } else if (!editMode && selectedFurniture3d) {
+      selectedElementId.set(null);
+    }
+  }
+
+  function runFurnitureAction(id: string, action: FurnitureKeyAction) {
+    if ('rotate' in action) {
+      if (!activeItem(id)?.locked) rotateFurniture(id, (action.rotate + 360) % 360);
+    } else if ('hide' in action) {
+      setHidden(id, true);
+      selectedElementId.set(null);
+    } else if ('remove' in action) {
+      putAway(id);
+      selectedElementId.set(null);
+    } else {
+      duplicate(id);
+    }
   }
 
   /** Where the pointer ray meets the active floor's plane, unless a solid stacked floor hides that spot. */
@@ -1316,6 +1532,15 @@
 
   function buildWalls(floor: Floor) {
     wallHighlight.clear();
+    // Atelier : les meubles deja construits sont sortis du groupe avant de le vider, puis repris tels quels s'ils
+    // n'ont pas change (seule leur pose est reappliquee). Sans cela, chaque modification du plan recopiait la
+    // geometrie de tous les meubles et rechargeait leurs modeles (boites grises, saccades). Voir ATELIER_HOOKS.md.
+    const previousFurniture = new Map<string, THREE.Group>();
+    for (const child of [...wallGroup.children]) {
+      if (typeof child.userData.furnitureId !== 'string' || typeof child.userData.reuseKey !== 'string') continue;
+      wallGroup.remove(child);
+      previousFurniture.set(child.userData.furnitureId, child as THREE.Group);
+    }
     clearGroup(wallGroup);
     cameraHelper = null;
     wallMeshMap.clear();
@@ -1726,10 +1951,30 @@
 
     // Furniture
     const furnitureOffsets = furnitureDepthOffsets(floor.furniture);
+    const furnitureProject = get(currentProject) ?? undefined;
     for (const [i, fi] of floor.furniture.entries()) {
-      const model = createPlacedFurnitureModel(fi, markSceneDirty, get(currentProject) ?? undefined, furnitureOffsets[i]);
-      if (model) wallGroup.add(model);
+      if (!isFurnitureShown(fi)) continue;
+      const reuse = furnitureReuseKey(fi, furnitureProject, furnitureOffsets[i]);
+      const previous = previousFurniture.get(fi.id);
+      let model: THREE.Group | null;
+      if (previous && previous.userData.reuseKey === reuse.key && previous.userData.reuseSource === reuse.source) {
+        previousFurniture.delete(fi.id);
+        model = placeFurnitureModel(previous, fi);
+      } else {
+        model = createPlacedFurnitureModel(fi, () => { selectionBox?.update(); markSceneDirty(); }, furnitureProject, furnitureOffsets[i]);
+      }
+      if (!model) continue;
+      model.userData.furnitureId = fi.id; // Atelier : meuble vise, deplace et encadre dans la 3D
+      model.userData.reuseKey = reuse.key;
+      model.userData.reuseSource = reuse.source;
+      wallGroup.add(model);
     }
+    // Liberation differee : le meuble reconstruit reprend le modele decode encore tenu par l'ancien (pas de redecodage).
+    if (previousFurniture.size) {
+      const stale = [...previousFurniture.values()];
+      setTimeout(() => { for (const model of stale) disposeModel(model); }, 2000);
+    }
+    refreshFurnitureSelection();
 
     // Room floors with materials + floating labels
     const FALLBACK_ROOM_COLORS = [0xbfdbfe, 0xfde68a, 0xbbf7d0, 0xfecaca, 0xddd6fe, 0xa5f3fc, 0xfed7aa];
@@ -2088,8 +2333,41 @@
       updateCameraMarkerFromState();
       cameraPreviewDirty = true;
     }
+    resetDollhouse();
     markSceneDirty();
     renderedSignature = signature;
+  }
+
+  function resetDollhouse() {
+    dollhouse = null;
+    dollhouseFaded = new Set();
+    dollhouseFader.dispose();
+  }
+
+  /** Estompe les murs (et ce qui est pose dedans) dont la camera voit la face exterieure ;
+   *  renvoie la fonction qui les restaure, a appeler juste apres le rendu. */
+  function fadeDollhouseWalls(): () => void {
+    if (!currentFloor) return () => {};
+    if (!dollhouse) {
+      const floor = currentFloor;
+      const walls = floor.walls.map(wall => {
+        const spans = wallPathProfile(wall).spans;
+        return { id: wall.id, axis: [spans[0].start, ...spans.map(span => span.end)], thickness: Math.max(wall.thickness, WALL_THICKNESS) };
+      }).filter(wall => wall.axis.length >= 2);
+      const rooms = detectRooms(floor.walls).map(room => getRoomPolygon(room, floor.walls)).filter(poly => poly.length >= 3);
+      dollhouse = { walls, rooms, sides: wallOutsides(walls, rooms), parts: null };
+    }
+    const ids = wallsToFade(dollhouse.sides, { x: camera.position.x, y: camera.position.z }, dollhouse.rooms);
+    if (ids.length > 0) dollhouse.parts ??= wallParts(wallGroup, dollhouse.walls);
+    const meshes = ids.flatMap(id => dollhouse!.parts?.get(id) ?? []);
+    dollhouseFaded = new Set(meshes);
+    return dollhouseFader.fade(meshes);
+  }
+
+  function toggleDollhouseView() {
+    dollhouseView = !dollhouseView;
+    if (!dollhouseView) resetDollhouse();
+    markSceneDirty();
   }
 
   function applyWallTransparency() {
@@ -2232,7 +2510,8 @@
       lastOrbitFrame = animId === undefined ? undefined : timestamp;
       if (sceneDirty) {
         sceneDirty = false;
-        renderer.render(scene, camera);
+        const restoreDollhouse = dollhouseView ? fadeDollhouseWalls() : null;
+        try { renderer.render(scene, camera); } finally { restoreDollhouse?.(); }
         renderer.domElement.dataset.rendered = 'true';
       }
     }
@@ -2250,7 +2529,9 @@
 
   function takeScreenshot() {
     if (!renderer || !scene || !camera) return;
-    renderer.render(scene, camera);
+    // Atelier : la capture montre la maison de poupee comme la vue
+    const restoreDollhouse = dollhouseView && !walkthroughMode ? fadeDollhouseWalls() : null;
+    try { renderer.render(scene, camera); } finally { restoreDollhouse?.(); }
     renderer.domElement.dataset.rendered = 'true';
     const dataUrl = renderer.domElement.toDataURL('image/png');
     const link = document.createElement('a');
@@ -2311,6 +2592,7 @@
     const unsubSel = selectedElementId.subscribe((id) => {
       selectedWallId3D = id;
       wallHighlight.apply(wallMeshMap, id);
+      if (wallGroup) refreshFurnitureSelection();
       markSceneDirty();
     });
 
@@ -2333,6 +2615,9 @@
       walkthroughMotion.reset();
       releaseCameraPreview();
       wallHighlight.clear();
+      dollhouseFader.dispose();
+      setOrbitCenter(null);
+      removeLibraryGhost();
       removeGhostPreview();
       skyTexture.dispose();
       sunLight.shadow.dispose();
@@ -2348,7 +2633,9 @@
   });
 </script>
 
-<div bind:this={container} class="w-full h-full relative" role="region" aria-label={$t('viewerNav.region')}>
+<div bind:this={container} class="w-full h-full relative" role="region" aria-label={$t('viewerNav.region')}
+  ondragover={onLibraryDragOver} ondragleave={onLibraryDragLeave} ondrop={onLibraryDrop}
+  onpointerdowncapture={onFurniturePointerDown} onpointermovecapture={onFurniturePointerMove} onpointerupcapture={onFurniturePointerUp}>
   {#if webglUnavailable}
     <div class="flex h-full items-center justify-center p-6">
       <p role="alert" class="max-w-md rounded-lg bg-black/80 px-4 py-3 text-center text-sm text-white">{$t('viewerNav.webglUnavailable')}</p>
@@ -2418,6 +2705,22 @@
         <rect x="3" y="3" width="18" height="18" rx="2" opacity={wallsTransparent ? 0.3 : 1}/>
         <line x1="3" y1="12" x2="21" y2="12"/>
         <line x1="12" y1="3" x2="12" y2="21"/>
+      </svg>
+    </button>
+
+    <!-- Atelier : vue maison de poupee -->
+    <button
+      onclick={toggleDollhouseView}
+      class="p-2 rounded-lg transition-colors {dollhouseView ? 'bg-blue-600 text-white ring-2 ring-blue-300' : 'bg-black/70 text-white hover:bg-black/80'}"
+      title={dollhouseView ? $t('viewerNav.dollhouseOff') : $t('viewerNav.dollhouseOn')}
+      aria-label={dollhouseView ? $t('viewerNav.dollhouseOff') : $t('viewerNav.dollhouseOn')}
+      aria-pressed={dollhouseView}
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 10 L12 3 L21 10"/>
+        <path d="M5 9 V21 M19 9 V21"/>
+        <path d="M5 21 H19" stroke-dasharray={dollhouseView ? '2 2' : 'none'}/>
+        <rect x="9" y="13" width="6" height="8" opacity={dollhouseView ? 0.4 : 1}/>
       </svg>
     </button>
 
@@ -2731,6 +3034,27 @@
       <div class="bg-black/70 text-white text-sm px-4 py-2 rounded-lg backdrop-blur-sm">
         {$t('viewerNav.walkHelp')}
       </div>
+    </div>
+  {/if}
+
+  {#if selectedFurniture3d && !walkthroughMode}
+    {@const sel = selectedFurniture3d}
+    <!-- Atelier : barre d'outils du meuble selectionne en 3D -->
+    <div class="absolute top-3 left-3 z-40 bg-white/95 rounded-lg shadow-lg px-2 py-1.5 flex flex-col items-start gap-1 select-none" data-furniture-toolbar>
+      <div class="flex items-center gap-1 text-sm">
+        <span class="font-medium text-gray-800 px-1 max-w-[14rem] truncate" title={itemLabel(sel)}>{itemLabel(sel)}{sel.locked ? ' 🔒' : ''}</span>
+        <span class="text-[11px] text-gray-400 pr-1">{Math.round(sel.rotation)}°</span>
+        {#each [{ a: -15, l: '↺15', t: 'Tourner de 15 degres a gauche (Q)' }, { a: 15, l: '↻15', t: 'Tourner de 15 degres a droite (E)' }, { a: -90, l: '↺90', t: 'Quart de tour a gauche (Maj+R)' }, { a: 90, l: '↻90', t: 'Quart de tour a droite (R)' }] as r (r.a)}
+          <button class="px-1.5 py-0.5 rounded hover:bg-gray-100 text-gray-700 disabled:opacity-30" title={r.t} disabled={sel.locked}
+            onclick={() => runFurnitureAction(sel.id, { rotate: r.a })}>{r.l}</button>
+        {/each}
+        <span class="w-px h-4 bg-gray-200"></span>
+        <button class="px-1.5 py-0.5 rounded hover:bg-gray-100" title="Masquer (H)" onclick={() => runFurnitureAction(sel.id, { hide: true })}>🙈</button>
+        <button class="px-1.5 py-0.5 rounded hover:bg-gray-100" title="Dupliquer (Ctrl+D)" onclick={() => runFurnitureAction(sel.id, { duplicate: true })}>⧉</button>
+        <button class="px-1.5 py-0.5 rounded hover:bg-red-50 text-red-500" title="Retirer du plan (Suppr) ; reste dans Mes meubles" onclick={() => runFurnitureAction(sel.id, { remove: true })}>🗑</button>
+        <button class="px-1.5 py-0.5 rounded hover:bg-gray-100 text-gray-400" title="Deselectionner (Echap)" onclick={() => selectedElementId.set(null)}>✕</button>
+      </div>
+      <div class="text-[10px] text-gray-500">{sel.locked ? 'Verrouille : deverrouille-le dans les proprietes pour le deplacer' : 'Glisse le meuble pour le deplacer · R / Maj+R : 90° · Q / E : 15° · H · Suppr · Ctrl+D'}</div>
     </div>
   {/if}
 

@@ -15,6 +15,7 @@
   import { localStore, storageErrorMessage, downloadLibraryBackup } from '$lib/services/datastore';
   import { autoSave, markClean, saveState } from '$lib/stores/saveStatus';
   import { startAgentBridge } from '$lib/services/agentBridge';
+  import { startAtelierSync } from '$lib/services/atelierSync';
   import { createProjectFromRoomPlan, isRoomPlanJson } from '$lib/utils/roomplanImport';
   import TopBar from '$lib/components/toolbar/TopBar.svelte';
   import BuildPanel from '$lib/components/sidebar/BuildPanel.svelte';
@@ -22,6 +23,9 @@
   import LayersPanel from '$lib/components/sidebar/LayersPanel.svelte';
 
   let showLayers = $state(false);
+  // Atelier : "Mes meubles" reste accessible en 3D, dans un panneau repliable a gauche.
+  import LibraryPanel from '$lib/components/atelier/LibraryPanel.svelte';
+  let library3dOpen = $state(true);
   import FloorPlanCanvas from '$lib/components/editor/FloorPlanCanvas.svelte';
   import AlignmentToolbar from '$lib/components/editor/AlignmentToolbar.svelte';
   import UndoHistoryPanel from '$lib/components/editor/UndoHistoryPanel.svelte';
@@ -180,6 +184,8 @@
     void initializeEditor();
     // Local agent bridge (dev server only): agents read and edit this project; see docs/agent-bridge.md.
     const stopAgentBridge = startAgentBridge();
+    // Atelier Appart : modeles 3D des meubles atelier regeneres a chaque changement de leur bloc.
+    const stopAtelierSync = startAtelierSync();
     // Imports can replace the active project from either sidebar or toolbar.
     // Keep reloads pointed at that project once initial route loading is complete.
     const stopSyncProjectUrl = currentProject.subscribe((project) => {
@@ -204,6 +210,7 @@
     document.addEventListener('visibilitychange', onVisibilityChange);
     return () => {
       stopAgentBridge();
+      stopAtelierSync();
       stopSyncProjectUrl();
       window.removeEventListener('beforeunload', onBeforeUnload);
       document.removeEventListener('visibilitychange', onVisibilityChange);
@@ -243,6 +250,17 @@
         <div class="h-full max-md:fixed max-md:left-0 max-md:top-12 max-md:bottom-0 max-md:h-auto max-md:z-50 max-md:shadow-2xl max-md:transition-transform max-md:duration-200 {buildPanelOpen ? '' : 'max-md:-translate-x-full'}">
           <BuildPanel />
         </div>
+      {:else if library3dOpen}
+        <div class="w-64 bg-white border-r border-gray-200 flex flex-col h-full overflow-hidden">
+          <div class="flex items-center border-b border-gray-200 px-3 py-2">
+            <span class="flex-1 text-xs font-semibold uppercase tracking-wide text-slate-800">🛋️ Mes meubles</span>
+            <button class="text-gray-400 hover:text-gray-700 px-1" title="Replier" onclick={() => (library3dOpen = false)}>◀</button>
+          </div>
+          <div class="flex-1 overflow-y-auto p-3"><LibraryPanel /></div>
+        </div>
+      {:else}
+        <button class="h-full w-7 bg-white border-r border-gray-200 text-gray-500 hover:text-gray-800 hover:bg-gray-50 text-xs [writing-mode:vertical-rl]"
+          title="Afficher Mes meubles" onclick={() => (library3dOpen = true)}>▶ 🛋️ Mes meubles</button>
       {/if}
       <div class="flex-1 min-w-0 relative">
         {#if mode === '2d'}

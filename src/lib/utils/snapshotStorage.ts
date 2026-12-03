@@ -5,7 +5,8 @@ export interface StoredSnapshot {
 }
 const object = (value: any) => value && typeof value === 'object' && !Array.isArray(value);
 const unreadable = () => { throw new Error('Version history could not be read. Download a backup before clearing damaged versions.'); };
-const EXPANDED_LIMIT = 128 * 1024 * 1024;
+// Atelier : 384 Mo au lieu de 128 (10 versions d un projet a ~35 meubles detailles ; usage local sur ordinateur, voir ATELIER_HOOKS.md).
+const EXPANDED_LIMIT = 384 * 1024 * 1024;
 function checkExpandedSize(size: number) {
   if (size > EXPANDED_LIMIT) throw new Error('These attachments would make saved versions too large to reopen. Export a backup, then use smaller files or remove unused attachments.');
 }

@@ -46,7 +46,7 @@ back to the mirror. The browser library itself (`list_library`, `delete_projects
 
 ## Who can call it
 
-Every `/agent-bridge/*` route (`mcp`, `events`, `reply`, `saved`, `sync`) runs the same check
+Every `/agent-bridge/*` route (`mcp`, `events`, `reply`, `saved`, `sync`, `releves`) runs the same check
 (`src/lib/server/agentBridgeGuard.ts`). Web pages from any site you have open run on this machine too, so a loopback
 address alone does not keep them out. A request is refused when:
 
@@ -93,6 +93,21 @@ The same endpoint speaks JSON-RPC directly (send `Content-Type: application/json
 curl -s localhost:5173/agent-bridge/mcp -H 'Content-Type: application/json' \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"list_elements","arguments":{"query":"sofa"}}}'
 ```
+
+## Photo survey files (`/agent-bridge/releves`)
+
+`GET /agent-bridge/releves` serves the photo survey folder (`ATELIER_SURVEY_DIR`, set to `releves/` by
+`npm run atelier:dev`) to the editor's "Releve photo" dialog, read-only, behind the same guard as the other routes:
+
+| Request | Answer |
+| --- | --- |
+| no query | `{ "pieces": [...] }`, the sub-folders that hold a `brouillon.json` |
+| `?piece=<piece>` | that folder's `brouillon.json` |
+| `?piece=<piece>&file=vues/<name>.jpg` | one prepared photo (`.jpg`, `.jpeg` or `.png`) |
+
+`<piece>` matches `^[a-z0-9][a-z0-9-]{0,39}$` and `file` must be `vues/<name>.<ext>`; anything else is 400 (no path
+traversal). Without `ATELIER_SURVEY_DIR` the route answers 404. Code: `src/lib/server/surveyFiles.ts`,
+`src/routes/agent-bridge/releves/+server.ts`; guide: `docs/releve-photo.md`.
 
 ## Code
 

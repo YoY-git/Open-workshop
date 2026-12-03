@@ -39,6 +39,8 @@
   import { translatedOpeningPosition } from '$lib/utils/openingTranslation';
   import { translatedWallGeometry, wallGeometryOf, type WallGeometry } from '$lib/utils/wallTranslation';
   import { marqueeSelectionIds } from '$lib/utils/marqueeSelection';
+  import { isFurnitureShown } from '$lib/atelier/library';
+  import { carriedPreview, finishFurnitureGesture, placeLibraryEntry } from '$lib/components/atelier/libraryActions';
   import { isTracingImageType } from '$lib/utils/tracingImage';
   import { findRoomLabelAt as _findRoomLabelAt, positionOnWall, findWallAt as _findWallAt, findHandleAt as _findHandleAt, findFurnitureAt as _findFurnitureAt, findColumnAt as _findColumnAt, findStairAt as _findStairAt, findDoorAt as _findDoorAt, findWindowAt as _findWindowAt, findRoomAt as _findRoomAt, hitTestMeasurement as _hitTestMeasurement, hitTestAnnotation as _hitTestAnnotation, hitTestTextAnnotation as _hitTestTextAnnotation, findEntourageAt } from '$lib/utils/hitTesting';
 
@@ -264,7 +266,7 @@
   // Wall endpoint drag state (includes all connected walls at the corner)
   let draggingWallEndpoint: { wallId: string; endpoint: 'start' | 'end' } | null = $state(null);
   let draggingConnectedEndpoints: { wallId: string; endpoint: 'start' | 'end' }[] = $state([]);
-  let dragPreview: { x: number; y: number; type: string; width: number; depth: number } | null = $state(null);
+  let dragPreview: { x: number; y: number; type: string; width: number; depth: number; item?: FurnitureItem } | null = $state(null);
 
   // Resize/rotate handle drag state
   type HandleType = 'resize-tl' | 'resize-tr' | 'resize-bl' | 'resize-br' | 'resize-t' | 'resize-b' | 'resize-l' | 'resize-r' | 'rotate';
@@ -1241,6 +1243,7 @@
     // Furniture
     if (showFurniture) {
       for (const fi of floor.furniture) {
+        if (!isFurnitureShown(fi)) continue;
         const selected = isSelected(fi.id);
         if (selected && draggingFurnitureId === fi.id) drawAlignmentGuides(fi);
         drawFurniture(fi, selected);
@@ -1749,7 +1752,12 @@
     }
 
     // Drag preview ghost
-    if (dragPreview) {
+    if (dragPreview?.item) {
+      ctx.save();
+      ctx.globalAlpha = 0.6;
+      drawFurniture(dragPreview.item, true);
+      ctx.restore();
+    } else if (dragPreview) {
       const dp = dragPreview;
       const s = worldToScreen(dp.x - dp.width / 2, dp.y - dp.depth / 2);
       const e2 = worldToScreen(dp.x + dp.width / 2, dp.y + dp.depth / 2);
@@ -2154,7 +2162,7 @@
 
   function findFurnitureAt(p: Point): FurnitureItem | null {
     if (!currentFloor) return null;
-    return _findFurnitureAt(p, currentFloor.furniture);
+    return _findFurnitureAt(p, currentFloor.furniture.filter(isFurnitureShown));
   }
 
   function findColumnAt(p: Point): Column | null {
@@ -3104,7 +3112,8 @@
       // Only treat as marquee if dragged at least a small distance
       if (marqueeW > 5 || marqueeH > 5) {
         const ids = new Set<string>(e.shiftKey ? currentSelectedIds : []);
-        for (const id of marqueeSelectionIds(currentFloor, { minX, maxX, minY, maxY }, layerVis)) ids.add(id);
+        const shownFloor = { ...currentFloor, furniture: currentFloor.furniture.filter(isFurnitureShown) };
+        for (const id of marqueeSelectionIds(shownFloor, { minX, maxX, minY, maxY }, layerVis)) ids.add(id);
 
         if (ids.size > 0) {
           clearAuxiliarySelection();
@@ -3120,6 +3129,8 @@
     }
 
     if (furnitureGestureStarted) {
+      const gestureItemId = draggingFurnitureId ?? (draggingHandle ? currentSelectedId : null);
+      if (gestureItemId) finishFurnitureGesture(gestureItemId, draggingHandle);
       endUndoGroup(draggingHandle === 'rotate' ? 'Rotated furniture' : draggingHandle ? 'Resized furniture' : 'Moved furniture');
       furnitureGestureStarted = false;
     }
@@ -3582,7 +3593,9 @@
       const itemType = e.dataTransfer?.types.includes('application/o3d-type') ? 'item' : '';
       // Default preview size (furniture ~60x60cm, room ~400x300cm)
       const isRoom = e.dataTransfer?.types.includes('application/o3d-type');
-      dragPreview = { x: wp.x, y: wp.y, type: itemType, width: 60, depth: 60 };
+      // Atelier : un meuble porte depuis "Mes meubles" se dessine lui-meme, la ou il sera pose.
+      const carried = carriedPreview({ x: snap(wp.x), y: snap(wp.y) });
+      dragPreview = { x: wp.x, y: wp.y, type: itemType, width: 60, depth: 60, ...(carried ? { item: carried } : {}) };
     }
   }
 
@@ -3603,7 +3616,10 @@
     const wp = screenToWorld(sx, sy);
     const pos = { x: snap(wp.x), y: snap(wp.y) };
 
-    if (itemType === 'furniture') {
+    if (itemType === 'atelier-library') {
+      placeLibraryEntry(itemId, pos);
+      placingFurnitureId.set(null);
+    } else if (itemType === 'furniture') {
       const id = addFurniture(itemId, pos);
       selectedElementId.set(id);
       selectedTool.set('select');

@@ -1,5 +1,5 @@
 import { expect, it, vi } from 'vitest';
-import { popupOwnsEscape, reconcileNativeClose } from '$lib/utils/modalDialog';
+import { hasOpenModal, popupOwnsEscape, reconcileNativeClose } from '$lib/utils/modalDialog';
 
 function closed(state: { isConnected: boolean; open: boolean }) {
   const dialog = { ...state, showModal: vi.fn() };
@@ -45,4 +45,14 @@ it('leaves Escape to an open menu wherever focus is, and to a panel only from in
 
 it('never claims Escape without a document', () => {
   expect(popupOwnsEscape({ closest: () => ({}) } as unknown as EventTarget)).toBe(false);
+});
+
+it('treats an aria-modal overlay (atelier dialogs) as an open modal, so editor shortcuts stay off', () => {
+  const present = (selectors: string[]) => ({
+    querySelector: (sel: string) => (sel.split(',').map(s => s.trim()).some(s => selectors.includes(s)) ? {} : null),
+  });
+  vi.stubGlobal('document', present(['[role="dialog"][aria-modal="true"]']));
+  try { expect(hasOpenModal()).toBe(true); } finally { vi.unstubAllGlobals(); }
+  vi.stubGlobal('document', present([]));
+  try { expect(hasOpenModal()).toBe(false); } finally { vi.unstubAllGlobals(); }
 });
