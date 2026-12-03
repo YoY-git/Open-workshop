@@ -1,8 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect x="2" y="2" width="28" height="28" rx="3" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
-  <path d="M6 8h20v16H6z" fill="none" stroke="#f8fafc" stroke-width="2"/>
-  <line x1="16" y1="8" x2="16" y2="24" stroke="#94a3b8" stroke-width="1.5"/>
-  <line x1="6" y1="16" x2="26" y2="16" stroke="#94a3b8" stroke-width="1.5"/>
-  <rect x="10" y="11" width="3" height="2" rx="0.5" fill="#60a5fa"/>
-  <rect x="19" y="18" width="4" height="3" rx="0.5" fill="#60a5fa"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Open Workshop</title>
+  <rect width="64" height="64" rx="14" fill="#f2b84b"/>
+  <circle cx="16.5" cy="19" r="6" fill="#6e4122"/>
+  <circle cx="47.5" cy="19" r="6" fill="#6e4122"/>
+  <circle cx="16.5" cy="19" r="2.8" fill="#c98d5b"/>
+  <circle cx="47.5" cy="19" r="2.8" fill="#c98d5b"/>
+  <ellipse cx="32" cy="35" rx="23" ry="22" fill="#8b5a2b"/>
+  <ellipse cx="32" cy="44" rx="14" ry="10.5" fill="#dcae79"/>
+  <circle cx="22.5" cy="29" r="3.6" fill="#1f1410"/>
+  <circle cx="41.5" cy="29" r="3.6" fill="#1f1410"/>
+  <circle cx="23.6" cy="27.8" r="1.2" fill="#ffffff"/>
+  <circle cx="42.6" cy="27.8" r="1.2" fill="#ffffff"/>
+  <ellipse cx="32" cy="37.5" rx="5.5" ry="3.8" fill="#2a1a12"/>
+  <path d="M32 41v3" stroke="#2a1a12" stroke-width="1.6" stroke-linecap="round"/>
+  <rect x="26.6" y="44" width="5" height="10" rx="1.2" fill="#fffaf0" stroke="#5a3519" stroke-width="1.2"/>
+  <rect x="32.4" y="44" width="5" height="10" rx="1.2" fill="#fffaf0" stroke="#5a3519" stroke-width="1.2"/>
 </svg>
