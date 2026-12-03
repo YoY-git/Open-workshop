@@ -1,3 +1,4 @@
+import { circleSegments } from '../tessellation';
 import type { Finish, Piece, PieceForm, Vec3 } from '../types';
 
 /**
@@ -152,7 +153,8 @@ const tangents = (path: Vec3[], closed: boolean): Vec3[] => path.map((_, i) => {
 /** Tube (barreau courbe, anse, cordon) le long d'un chemin, rayon en mm. */
 export function tube(id: string, points: Vec3[], radius: number, color: string,
   o: Opts & { smooth?: boolean; sides?: number; closed?: boolean; perSegment?: number } = {}): Solid {
-  const closed = !!o.closed, sides = o.sides ?? 8;
+  // Un cordon fin n'a pas besoin de 8 cotes (meme tolerance que les cylindres, 5 au moins).
+  const closed = !!o.closed, sides = o.sides ?? circleSegments(radius, 8, 5);
   const path = o.smooth === false ? points : smoothPath(closed ? [...points, points[0]] : points, o.perSegment ?? 6);
   if (closed && o.smooth !== false) path.pop();
   const T = tangents(path, closed);

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { getMaterial } from './catalog';
+import { circleSegments, filletSegments } from './tessellation';
 import type { Finish, FurnitureBuild, Piece, PieceForm } from './types';
 
 /** Decalage maximal d'une piece en vue eclatee (mm). */
@@ -42,18 +43,23 @@ function formGeometry(form: PieceForm, piece: Piece): THREE.BufferGeometry {
     case 'box': return new THREE.BoxGeometry(sx, sy, sz);
     case 'rounded': {
       const r = Math.max(0.01, Math.min(form.radius ?? 5, Math.min(sx, sy, sz) / 2 - 0.01));
-      return fitGeometry(new RoundedBoxGeometry(sx, sy, sz, 3, r), form.size);
+      return fitGeometry(new RoundedBoxGeometry(sx, sy, sz, filletSegments(r), r), form.size);
     }
     case 'cylinder': {
       const top = form.top ?? 1, bottom = form.bottom ?? 1, m = Math.max(top, bottom);
-      return fitGeometry(new THREE.CylinderGeometry((0.5 * top) / m, (0.5 * bottom) / m, 1, form.segments ?? 24), form.size);
+      const radial = form.segments ?? circleSegments(Math.max(sx, sz) / 2, 24);
+      return fitGeometry(new THREE.CylinderGeometry((0.5 * top) / m, (0.5 * bottom) / m, 1, radial), form.size);
     }
     case 'sphere': {
       const cap = Math.min(1, Math.max(0.05, form.cap ?? 1));
-      return fitGeometry(new THREE.SphereGeometry(0.5, form.segments ?? 24, 16, 0, Math.PI * 2, 0, Math.PI * cap), form.size);
+      const around = form.segments ?? circleSegments(Math.max(sx, sy, sz) / 2, 24);
+      const rings = form.segments ? 16 : Math.max(4, Math.ceil((around * 2 / 3) * cap));
+      return fitGeometry(new THREE.SphereGeometry(0.5, around, rings, 0, Math.PI * 2, 0, Math.PI * cap), form.size);
     }
     case 'lathe': {
-      const g = new THREE.LatheGeometry((form.profile ?? [[0, 0], [1, 0], [1, 1], [0, 1]]).map(([r, y]) => new THREE.Vector2(r, y)), form.segments ?? 32);
+      // Une piece cannelee garde ses 32 segments : ses cannelures en dependent.
+      const around = form.segments ?? (form.ribs ? 32 : circleSegments(Math.max(sx, sz) / 2, 32));
+      const g = new THREE.LatheGeometry((form.profile ?? [[0, 0], [1, 0], [1, 1], [0, 1]]).map(([r, y]) => new THREE.Vector2(r, y)), around);
       if (form.ribs) {
         const [count, depth] = form.ribs, pos = g.getAttribute('position');
         for (let i = 0; i < pos.count; i++) {

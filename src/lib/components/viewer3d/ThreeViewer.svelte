@@ -1541,7 +1541,12 @@
       wallGroup.remove(child);
       previousFurniture.set(child.userData.furnitureId, child as THREE.Group);
     }
-    clearGroup(wallGroup);
+    // Atelier : murs, sols et portes remplaces liberes 2 s plus tard, apres le rendu de la nouvelle scene. Liberes tout
+    // de suite, leurs materiaux emportaient les programmes de shader encore utiles : chaque modification en 3D les
+    // recompilait (~120 ms d'attente synchrone de l'edition de liens au rendu suivant). Voir ATELIER_HOOKS.md.
+    const staleScene = [...wallGroup.children];
+    wallGroup.clear();
+    if (staleScene.length) setTimeout(() => { for (const object of staleScene) disposeModel(object); }, 2000);
     cameraHelper = null;
     wallMeshMap.clear();
 

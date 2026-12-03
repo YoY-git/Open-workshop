@@ -23,7 +23,17 @@ function stable(value: unknown): string {
   return JSON.stringify(value);
 }
 
+/**
+ * Version de la fabrique des modeles 3D (finesse des formes, compactage du GLB). Elle entre dans l'empreinte : la
+ * changer fait regenerer une fois les modeles de chaque projet a son ouverture, et remplace les anciens GLB.
+ * 1 : modeles d'origine. 2 : pieces planes sans normales, finesse adaptee a la taille (glb.ts, tessellation.ts).
+ */
+export const MODEL_FORMAT = 2;
+
 /** Empreinte de ce qui determine le modele 3D d'un meuble : gabarit ou modules (le profil d'atelier ne change pas la geometrie). */
 export function atelierHash(block: AtelierBlock): string {
-  return cyrb53(stable({ template: block.template, modules: block.modules })).toString(16).padStart(14, '0');
+  const parts: Record<string, unknown> = { template: block.template, modules: block.modules };
+  // Le format 1 ne figurait pas dans l'empreinte : ne l'ajouter qu'au-dela garde la forme du calcul d'origine.
+  if (MODEL_FORMAT > 1) parts.format = MODEL_FORMAT;
+  return cyrb53(stable(parts)).toString(16).padStart(14, '0');
 }

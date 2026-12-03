@@ -16,6 +16,8 @@ export interface DataStore {
   saveThumbnail(id: string, dataUrl: string): Promise<void>;
   getThumbnail(id: string): Promise<string | null>;
   getThumbnails(): Promise<Record<string, string>>;
+  /** Atelier : JSON exact ecrit par le dernier save() de cet objet projet (evite de le re-serialiser), sinon undefined. */
+  savedJson(project: Project): string | undefined;
 }
 
 
@@ -70,6 +72,7 @@ export function createLocalStore(): DataStore {
   const opened = new Map<string, string | null>();
   const listed = new Map<string, string>();
   const generations = new Map<string, number>();
+  const serialized = new WeakMap<Project, string>();
   const check = (id: string, raw: string | null) => {
     if (raw !== (opened.get(id) ?? null)) throw new ProjectConflictError();
   };
@@ -90,6 +93,7 @@ export function createLocalStore(): DataStore {
         }));
         // A successful request alone is not a committed transaction.
         opened.set(id, raw);
+        serialized.set(project, raw);
         notifyLibraryChange(id);
       });
       // Committed work can now ask the browser to keep the library; the save never waits.
@@ -195,6 +199,8 @@ export function createLocalStore(): DataStore {
       try { return await withDatabase(db => transaction(db, ['thumbnails'], 'readonly', tx => records(tx, 'thumbnails'))); }
       catch { return {}; }
     },
+
+    savedJson(project) { return serialized.get(project); },
   };
 }
 
