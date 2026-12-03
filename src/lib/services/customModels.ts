@@ -1,6 +1,26 @@
 import type { Project } from '$lib/models/types';
 import { readProject } from '$lib/utils/projectValidation';
-import { deleteUnusedPhoto, usedPhotoNames } from './itemPhotos';
+import { deleteUnusedPhoto, dropAttachment, usedPhotoNames } from './itemPhotos';
+
+/**
+ * Retire d'un coup des modeles non places et leurs sources devenues inutiles, dans `next` (copie de travail de
+ * l'appelant, modifiee en place) : un seul calcul des pieces jointes utilisees pour tout le lot.
+ */
+export function removeCustomModelsFrom(next: Project, ids: string[]) {
+  const gone = new Set(ids);
+  if (!gone.size) return;
+  if (next.floors.some(floor => floor.furniture.some(item => item.customModelId && gone.has(item.customModelId)))) {
+    throw new Error('Remove this model’s placed furniture before removing its definition.');
+  }
+  const removed = (next.customModels ?? []).filter(model => gone.has(model.id));
+  if (removed.length !== gone.size) throw new Error('This custom model is no longer defined in the project.');
+  next.customModels = next.customModels!.filter(model => !gone.has(model.id));
+  if (!next.customModels.length) delete next.customModels;
+  const used = usedPhotoNames(next);
+  for (const name of new Set(removed.map(model => model.assetName))) {
+    if (next.projectPackage?.assets[`assets/${name}`] !== undefined && !used.has(name)) dropAttachment(next, name);
+  }
+}
 
 /** Remove an unused model definition and its otherwise unreferenced source.
  * The input and existing saved snapshots are untouched. The caller must commit

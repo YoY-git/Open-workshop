@@ -65,6 +65,13 @@ export function planAtelierSync(project: Project): AtelierSyncPlan {
 export function assignAtelierModel(project: Project, ref: AtelierSyncPlan['regenerate'][number], modelId: string,
   size: { width: number; height: number; depth: number }, mount?: { elevation: number }): Project {
   const next = structuredClone(project);
+  assignAtelierModelTo(next, ref, modelId, size, mount);
+  return next;
+}
+
+/** Comme assignAtelierModel, mais modifie `next` en place (copie de travail de l'appelant, pour un lot de meubles). */
+export function assignAtelierModelTo(next: Project, ref: AtelierSyncPlan['regenerate'][number], modelId: string,
+  size: { width: number; height: number; depth: number }, mount?: { elevation: number }) {
   const item = next.floors.find(f => f.id === ref.floorId)?.furniture.find(i => i.id === ref.itemId) as
     (Project['floors'][number]['furniture'][number] & { atelier?: AtelierBlock }) | undefined;
   if (!item?.atelier) throw new Error(`Meuble atelier introuvable : ${ref.itemId}`);
@@ -78,5 +85,4 @@ export function assignAtelierModel(project: Project, ref: AtelierSyncPlan['regen
   Object.assign(item, { catalogId: 'custom-model', customModelId: modelId, width: size.width / 10, height: size.height / 10, depth: size.depth / 10 });
   if (mount) (item as { elevation?: number }).elevation = mount.elevation / 10;
   item.atelier = { ...item.atelier, modelHash: ref.hash };
-  return next;
 }

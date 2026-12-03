@@ -52,16 +52,33 @@ export async function prepareCustomModel(file: File, signal?: AbortSignal): Prom
  * Identical source imports reuse the existing definition and its metadata. */
 export function attachCustomModel(project: Project, prepared: PreparedCustomModel,
   metadata: CustomModelMetadata, history: StoredSnapshot[], estimate?: { usage?: number; quota?: number }) {
+  const next = readProject(project);
+  const { model: definition, reused } = attachCustomModelTo(next, prepared, metadata);
+  if (reused) return { project: next, model: structuredClone(definition), reused: true };
+  const size = photoStorageBytes(next, history);
+  if (size > PHOTO_PROJECT_BUDGET) throw new Error('This model would exceed the 64 MiB project and saved-version budget. Export a backup and remove unused attachments.');
+  if (Number.isFinite(estimate?.quota) && Number.isFinite(estimate?.usage) &&
+    Math.max(0, size - photoStorageBytes(project, history)) > Math.max(0, estimate!.quota! - estimate!.usage!)) {
+    throw new Error('Browser storage has too little space for this model and its saved versions.');
+  }
+  return { project: next, model: structuredClone(definition), reused: false };
+}
+
+/**
+ * Ajoute le modele a `next`, copie de travail deja validee que l'appelant possede (modifiee en place), sans controle
+ * du budget de stockage : l'appelant qui ajoute un lot le controle une seule fois a la fin (checkPhotoStorage). En
+ * cas d'erreur, `next` reste tel qu'il etait. Le modele rendu appartient a `next` : le copier avant de le modifier.
+ */
+export function attachCustomModelTo(next: Project, prepared: PreparedCustomModel, metadata: CustomModelMetadata): { model: CustomModelDef; reused: boolean } {
   const source = sources.get(prepared);
   if (!source) throw new Error('This model preview has expired. Choose the file again.');
   const definition = { ...source.definition, name: metadata.name,
     attribution: metadata.attribution, license: metadata.license, sourceUrl: metadata.sourceUrl };
   validateCustomModelDefinitions([definition]);
-  const next = readProject(project);
   const existing = next.customModels?.find(model => model.sha256 === definition.sha256);
   if (existing) {
     if (next.projectPackage?.assets[`assets/${existing.assetName}`] !== source.data) throw new Error('The existing model source is missing or damaged.');
-    return { project: next, model: structuredClone(existing), reused: true };
+    return { model: existing, reused: true };
   }
   if (next.customModels?.some(model => model.id === definition.id)) throw new Error('A different model has the same identifier.');
   if (!next.projectPackage) {
@@ -74,15 +91,11 @@ export function attachCustomModel(project: Project, prepared: PreparedCustomMode
   const path = `assets/${definition.assetName}`;
   if (assets[path] !== undefined && assets[path] !== source.data) throw new Error('A different attachment has the same filename.');
   if (assets[path] === undefined && Object.keys(assets).length >= 507) throw new Error('This project already has the maximum number of attachments.');
+  const added = assets[path] === undefined;
   assets[path] = source.data;
-  next.customModels = [...(next.customModels ?? []), definition];
+  const models = [...(next.customModels ?? []), definition];
+  try { validateCustomModelDefinitions(models, assets); } catch (error) { if (added) delete assets[path]; throw error; }
+  next.customModels = models;
   next.attachmentNames = { ...next.attachmentNames, [definition.assetName]: next.attachmentNames?.[definition.assetName] ?? definition.sourceFilename };
-  validateCustomModelDefinitions(next.customModels, assets);
-  const size = photoStorageBytes(next, history);
-  if (size > PHOTO_PROJECT_BUDGET) throw new Error('This model would exceed the 64 MiB project and saved-version budget. Export a backup and remove unused attachments.');
-  if (Number.isFinite(estimate?.quota) && Number.isFinite(estimate?.usage) &&
-    Math.max(0, size - photoStorageBytes(project, history)) > Math.max(0, estimate!.quota! - estimate!.usage!)) {
-    throw new Error('Browser storage has too little space for this model and its saved versions.');
-  }
-  return { project: next, model: structuredClone(definition), reused: false };
+  return { model: definition, reused: false };
 }

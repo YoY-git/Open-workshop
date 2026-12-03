@@ -2,13 +2,15 @@ import { get, writable } from 'svelte/store';
 import { buildFurniture } from '$lib/atelier/build';
 import { buildFurnitureGroup } from '$lib/atelier/geometry';
 import { exportGlb } from '$lib/atelier/glb';
-import { ATELIER_MODEL_PREFIX, assignAtelierModel, planAtelierSync, projectProfile, type AtelierSyncPlan } from '$lib/atelier/sync';
+import { ATELIER_MODEL_PREFIX, assignAtelierModelTo, planAtelierSync, projectProfile, type AtelierSyncPlan } from '$lib/atelier/sync';
 import type { AtelierBlock, FurnitureBuild } from '$lib/atelier/types';
 import type { Project } from '$lib/models/types';
 import { afterUndoGroup, applyDerivedProject, currentProject } from '$lib/stores/project';
 import { getSnapshots } from '$lib/stores/versionHistory';
-import { attachCustomModel, prepareCustomModel, type PreparedCustomModel } from './customModelImport';
-import { removeCustomModel } from './customModels';
+import { readProject } from '$lib/utils/projectValidation';
+import { attachCustomModelTo, prepareCustomModel, type PreparedCustomModel } from './customModelImport';
+import { removeCustomModelsFrom } from './customModels';
+import { checkPhotoStorage } from './itemPhotos';
 
 /** Erreurs des meubles atelier du projet ouvert (bloc invalide, parametres impossibles, export rate). */
 export const atelierErrors = writable<AtelierSyncPlan['errors']>([]);
@@ -67,20 +69,29 @@ export function startAtelierSync(): () => void {
         if (!current || current.id !== project.id) return;
         // Replanifie sur le projet le plus recent : n'applique que les modeles prepares pour son etat actuel.
         const latest = planAtelierSync(current);
-        let next: Project = current;
+        // Une seule copie de travail et un seul controle du stockage pour tout le lot : par meuble, la copie et
+        // l'estimation (projet + 10 versions serialises) coutaient ~1 s sur un salon de 16 Mo, soit plusieurs
+        // minutes de gel quand tous les modeles se regenerent a l'ouverture (changement de MODEL_FORMAT).
+        const next = readProject(current);
         for (const ref of latest.regenerate) {
           const ready = prepared.get(ref.hash);
           if (!ready) { if (!failures.some(f => f.itemId === ref.itemId)) again = true; continue; }
           const block = itemBlock(next, ref)!;
           try {
             const name = ATELIER_MODEL_PREFIX + (block.name ?? block.template?.id ?? 'meuble');
-            const attached = attachCustomModel(next, ready.model, { name }, history, estimate);
-            next = assignAtelierModel(attached.project, ref, attached.model.id, ready.build.size, ready.build.mount);
+            const attached = attachCustomModelTo(next, ready.model, { name });
+            assignAtelierModelTo(next, ref, attached.model.id, ready.build.size, ready.build.mount);
           } catch (error) {
             failures.push({ itemId: ref.itemId, message: `Modele 3D non ajoute : ${error instanceof Error ? error.message : String(error)}` });
           }
         }
-        for (const id of planAtelierSync(next).orphanModelIds) next = removeCustomModel(next, id);
+        removeCustomModelsFrom(next, planAtelierSync(next).orphanModelIds);
+        try {
+          checkPhotoStorage(current, next, history, estimate);
+        } catch (error) {
+          failures.push({ itemId: '*', message: `Modeles 3D non ajoutes : ${error instanceof Error ? error.message : String(error)}` });
+          return;
+        }
         applyDerivedProject(current, next);
       });
     } catch (error) {

@@ -116,13 +116,19 @@ export function usedPhotoNames(project: Project): Set<string> {
 export function deleteUnusedPhoto(project: Project, name: string): Project {
   if (project.customModels?.some(model => model.assetName === name)) fail('This attachment is still used by a custom model. Remove its model definition first.');
   if (usedPhotoNames(project).has(name)) fail('This attachment is still used by an item or tracing image. Remove those references first.');
-  const next = readProject(project), state = next.projectPackage;
+  const next = readProject(project);
+  dropAttachment(next, name);
+  return next;
+}
+
+/** Retire la piece jointe `name` de `next` (copie de travail de l'appelant, modifiee en place), sans controle d'usage. */
+export function dropAttachment(next: Project, name: string) {
+  const state = next.projectPackage;
   if (!state || !Object.hasOwn(state.assets, `assets/${name}`)) fail('This attachment is no longer available.');
   delete state.assets[`assets/${name}`];
   if (next.attachmentNames) delete next.attachmentNames[name];
   // Old recognized references must not restore a deliberately deleted file.
   for (const item of [...(state.native.furniture ?? []), ...(state.native.rooms ?? [])]) if (item.photos) item.photos = item.photos.filter((photo: string) => photo !== name);
-  return next;
 }
 
 export function photoPreview(data: string | undefined): string | undefined {
