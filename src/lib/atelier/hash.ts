@@ -30,10 +30,13 @@ function stable(value: unknown): string {
  */
 export const MODEL_FORMAT = 2;
 
-/** Empreinte de ce qui determine le modele 3D d'un meuble : gabarit ou modules (le profil d'atelier ne change pas la geometrie). */
-export function atelierHash(block: AtelierBlock): string {
+/**
+ * Empreinte de ce qui determine le modele 3D d'un meuble : gabarit ou modules (le profil d'atelier ne change pas la
+ * geometrie), et version de la fabrique des modeles (option `format`, `MODEL_FORMAT` par defaut).
+ */
+export function atelierHash(block: AtelierBlock, { format = MODEL_FORMAT }: { format?: number } = {}): string {
   const parts: Record<string, unknown> = { template: block.template, modules: block.modules };
   // Le format 1 ne figurait pas dans l'empreinte : ne l'ajouter qu'au-dela garde la forme du calcul d'origine.
-  if (MODEL_FORMAT > 1) parts.format = MODEL_FORMAT;
+  if (format > 1) parts.format = format;
   return cyrb53(stable(parts)).toString(16).padStart(14, '0');
 }

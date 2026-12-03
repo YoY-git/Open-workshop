@@ -5,7 +5,7 @@ import { buildFurniture } from '$lib/atelier/build';
 import { TEMPLATES, resolveParams } from '$lib/atelier/templates';
 import { LIBRARY } from '$lib/atelier/library/entries';
 import { libraryItem } from '$lib/atelier/library';
-import { atelierHash } from '$lib/atelier/hash';
+import { atelierHash, MODEL_FORMAT } from '$lib/atelier/hash';
 import { planAtelierSync, projectProfile } from '$lib/atelier/sync';
 import type { AtelierBlock, TemplateId } from '$lib/atelier/types';
 import { readProject } from '$lib/utils/projectValidation';
@@ -20,6 +20,14 @@ import { roomProject } from '../fixtures/project';
  * ajoute seulement ce qui manque, sans toucher a l'existant.
  */
 const FIXTURE = 'tests/atelier/fixtures/projet-atelier-v1.json';
+/** Version de la fabrique des modeles avec laquelle le plan fige a ete enregistre (ses `modelHash`). */
+const FIXTURE_FORMAT = 1;
+/**
+ * Version actuelle attendue : la monter regenere une fois les modeles 3D de tous les utilisateurs a l'ouverture. C'est
+ * voulu quand la fabrique des modeles change (docs/publier.md) ; mettre ce nombre a jour en connaissance de cause.
+ * 2 (2026-12-03) : GLB plus legers (pieces planes sans normales, finesse des courbes selon la taille).
+ */
+const EXPECTED_MODEL_FORMAT = 2;
 type Item = { id: string; atelier?: AtelierBlock } & Record<string, unknown>;
 
 function candidates(): Item[] {
@@ -32,7 +40,7 @@ function candidates(): Item[] {
     x += 60;
   }
   for (const entry of LIBRARY) items.push(libraryItem(entry, `compat-lib-${entry.id}`, { x: 100, y: 200 }) as unknown as Item);
-  for (const item of items) item.atelier!.modelHash = atelierHash(item.atelier!);
+  for (const item of items) item.atelier!.modelHash = atelierHash(item.atelier!, { format: FIXTURE_FORMAT });
   return items;
 }
 
@@ -67,8 +75,12 @@ describe('compatibilite des plans enregistres', () => {
   });
 
   it("l empreinte des blocs ne change pas (sinon tous les modeles 3D des utilisateurs seraient regeneres)", () => {
-    const changed = atelierItems.filter(item => atelierHash(item.atelier!) !== item.atelier!.modelHash).map(item => item.id);
+    const changed = atelierItems.filter(item => atelierHash(item.atelier!, { format: FIXTURE_FORMAT }) !== item.atelier!.modelHash).map(item => item.id);
     expect(changed).toEqual([]);
+  });
+
+  it('la version de la fabrique des modeles ne change que volontairement (regeneration de tous les modeles)', () => {
+    expect(MODEL_FORMAT).toBe(EXPECTED_MODEL_FORMAT);
   });
 
   it('le plan fige couvre chaque gabarit et chaque entree de la bibliotheque', () => {

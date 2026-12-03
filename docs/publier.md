@@ -24,6 +24,9 @@ Un plan enregistre contient des meubles, des blocs `atelier` (gabarit + parametr
   les utilisateurs sont regeneres a l'ouverture (lent, et le plan grossit le temps du remplacement).
 - Si un changement de format est vraiment necessaire : ecrire une migration (le plan ancien est converti a
   l'ouverture), la tester sur le plan fige, et le signaler dans la note de version.
+- Seule exception voulue : la fabrique des modeles 3D change (finesse, compactage du GLB). Monter alors `MODEL_FORMAT`
+  (`src/lib/atelier/hash.ts`) et `EXPECTED_MODEL_FORMAT` (`tests/atelier/compat.test.ts`) : chaque plan regenere ses
+  modeles une fois a l'ouverture. Le plan fige garde ses empreintes de format 1 (`FIXTURE_FORMAT`).
 - Le plan fige `tests/atelier/fixtures/projet-atelier-v1.json` ne se regenere jamais pour faire passer un test. Pour
   un nouveau gabarit ou une nouvelle entree : `ATELIER_COMPAT_ADD=1 npx vitest run tests/atelier/compat.test.ts`
   ajoute ce qui manque, sans toucher a l'existant.
