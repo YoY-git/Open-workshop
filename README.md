@@ -11,6 +11,22 @@ Open Workshop est un fork d'[openPlan3D](https://github.com/laanlabs/openPlan3D)
 meubles, vue 3D, exports. Leur description : [docs/openplan3d-README.md](docs/openplan3d-README.md) et le
 [guide d'utilisation](docs/user-guide.md).
 
+## Vos donnees : dans votre navigateur, a sauvegarder vous-meme
+
+Open Workshop n'a ni compte ni serveur : vos plans, vos meubles et leurs modeles 3D sont enregistres **dans votre
+navigateur** (IndexedDB), sur l'appareil que vous utilisez. Rien n'est envoye nulle part, mais il n'existe aucune
+autre copie.
+
+- **Ils peuvent disparaitre** : nettoyage des donnees du navigateur, navigation privee, manque de place sur
+  l'appareil, ou changement de navigateur ou d'ordinateur.
+- **Chaque navigateur et chaque adresse a sa propre bibliotheque** : le site en ligne et le mode local
+  (http://localhost:5173) ne voient pas les memes plans.
+- **Sauvegardez regulierement**, et avant toute grosse modification : sur l'accueil, "Download library backup"
+  telecharge tous vos plans en un fichier (aussi dans le panneau "Mes meubles" : "telecharger tous mes plans").
+  "Restore a library backup" les remet. Un plan seul s'exporte depuis le menu Export de l'editeur.
+- Les mises a jour du site rouvrent vos plans avec le nouveau code : elles sont testees pour rester compatibles
+  (voir [docs/publier.md](docs/publier.md)), mais une sauvegarde recente reste la meilleure protection.
+
 ## Ce qu'ajoute Open Workshop
 
 - **Meubles a fabriquer** : bibliotheque, etageres sur equerres, meuble de cuisine avec bar, lit-abri sur palette...
@@ -50,14 +66,18 @@ modeles 3D. Puis branchez votre agent sur le serveur MCP local `http://localhost
 Exemples de demandes : "ajoute une bibliotheque de 2 m de large contre le mur ouest", "pose mon canape face a la
 fenetre", "fais-moi la liste d'achats des etageres", "remplis le salon a partir des photos de releves/salon".
 
-Le pont n'accepte que les appels de votre machine ; rien ne sort de chez vous. Details :
-[docs/agent-bridge.md](docs/agent-bridge.md). Vos plans sont recopies en JSON dans `plans/` (ignore par git).
+Le pont n'accepte que les appels de votre machine ; rien ne sort de chez vous. Avant de laisser un agent faire de
+gros changements, telechargez une sauvegarde de vos plans. Details :
+[docs/agent-bridge.md](docs/agent-bridge.md). Vos plans sont recopies en JSON dans `plans/` et vos photos de releve
+vont dans `releves/` (ignores par git). Pour les garder hors du depot, dans un dossier a vous : creez
+`atelier.local.json` a la racine avec `{ "dataDir": "../mon-appartement" }` (ou definissez `ATELIER_DATA_DIR`).
 
 ## Developper
 
 - Tests : `npx vitest run` ; types : `npm run check`.
-- Site statique (GitHub Pages) : `npm run build:pages` ; publie automatiquement a chaque mise a jour de `main`
-  (`.github/workflows/pages.yml`).
+- Site statique (GitHub Pages) : `npm run build:pages` ; publie automatiquement a chaque mise a jour de `main`,
+  seulement si les tests passent (`.github/workflows/pages.yml`). Procedure et regles de compatibilite des plans :
+  [docs/publier.md](docs/publier.md).
 - Fichiers d'openPlan3D modifies : liste dans [ATELIER_HOOKS.md](ATELIER_HOOKS.md), pour suivre les evolutions
   d'openPlan3D.
 - Outils Python du releve photo : lances avec [uv](https://docs.astral.sh/uv/).

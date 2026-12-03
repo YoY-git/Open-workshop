@@ -5,6 +5,7 @@
   import { FAMILIES, LIBRARY, entrySize, type LibraryEntry } from '$lib/atelier/library/entries';
   import { placementPoint, type LibraryFields } from '$lib/atelier/library';
   import type { FurnitureItem } from '$lib/models/types';
+  import { downloadLibraryBackup, storageErrorMessage } from '$lib/services/datastore';
   import { duplicate, endCarry, orbitCenter, placeLibraryEntry, startCarry, putAway, rotateQuarter, selectFurniture, setHidden, showAll } from './libraryActions';
 
   type Item = FurnitureItem & LibraryFields;
@@ -13,6 +14,13 @@
   let collapsed: Record<string, boolean> = $state({});
   let openEntries: Record<string, boolean> = $state({});
   let othersOpen = $state(false);
+  let backupError = $state('');
+
+  // Les plans ne vivent que dans ce navigateur : une sauvegarde reguliere est la seule copie de secours.
+  async function backupPlans() {
+    try { await downloadLibraryBackup(); backupError = ''; }
+    catch (error) { backupError = storageErrorMessage(error); }
+  }
 
   const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
@@ -64,6 +72,13 @@
 {/snippet}
 
 <div class="space-y-2">
+  <div role="note" class="rounded border border-amber-200 bg-amber-50 px-2 py-1 text-[11px] text-amber-900 leading-snug">
+    Vos plans restent dans ce navigateur, sur cet appareil : ni compte ni serveur. Un nettoyage du navigateur ou une
+    navigation privee les efface. Sauvegardez regulierement :
+    <button type="button" class="font-semibold underline" onclick={backupPlans}>telecharger tous mes plans</button>
+    (a restaurer depuis l'accueil, "Restore a library backup").
+    {#if backupError}<span class="block text-red-700">{backupError}</span>{/if}
+  </div>
   <div class="text-[11px] text-gray-500 leading-snug">
     Glisse un meuble sur le plan ou dans la 3D (ou ＋ : centre de la vue). Les objets ⤓ se posent sur la table ou le bar.
     Etirer un rangement a construire aux poignees recalcule le meuble. Bord

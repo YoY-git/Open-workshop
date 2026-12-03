@@ -24,7 +24,10 @@ d'openPlan3D modifie est liste dans `ATELIER_HOOKS.md`.
 - Unites du plan : centimetres, x vers la droite, y vers le bas, angles en degres horaires. Rotation d'un meuble :
   0 = face vers le sud (+y), 90 l'ouest, 180 le nord, 270 l'est. Contre un mur, la rotation suit la normale cote
   piece : `atan2(-n.x, n.y)` en degres ; a 270 au lieu de 90, on ne voit que le dos du modele.
-- Ne jamais supprimer de projet ni remplacer un plan sans que l'utilisateur l'ait demande.
+- Ne jamais supprimer de projet ni remplacer un plan sans que l'utilisateur l'ait demande. Les plans n'existent que
+  dans le navigateur de l'utilisateur : avant un `replace_project`, un `delete_projects` ou une modification de
+  grande ampleur, lui demander de telecharger une sauvegarde ("Download library backup" sur l'accueil, ou "telecharger
+  tous mes plans" dans le panneau "Mes meubles").
 
 ## Meubles atelier
 
@@ -84,6 +87,15 @@ Guide complet : `docs/releve-photo.md`. Outils Python lances avec `uv` (https://
   l'utilisateur valide dans la boite "Releve photo" du panneau Atelier.
 - Le releve est stocke dans le projet (cle racine `atelierSurveys`, photos en base64) : ne jamais afficher le miroir
   `plans/<id>.json` en entier ; le filtrer avec un script.
+
+## Modifier le code
+
+- Publication et compatibilite des plans deja enregistres : suivre `docs/publier.md` (ne jamais renommer ni
+  supprimer un gabarit, un parametre, une forme `MODELS` ou une entree de la bibliotheque ; ne pas changer
+  l'empreinte `atelierHash` d'un bloc inchange). Garde-fou : `tests/atelier/compat.test.ts`.
+- Tout fichier d'openPlan3D modifie est note dans `ATELIER_HOOKS.md`.
+- Importer `$lib/atelier/build` avant `$lib/atelier/templates` (imports circulaires : dans l'autre ordre, les
+  modules de construction ne sont pas encore charges).
 
 ## Limites connues
 

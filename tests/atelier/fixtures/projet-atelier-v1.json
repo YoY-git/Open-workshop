@@ -1,0 +1,2874 @@
+{
+ "id": "compat-v1",
+ "name": "Plan de compatibilite",
+ "floors": [
+  {
+   "id": "39mbteio",
+   "name": "Ground Floor",
+   "level": 0,
+   "walls": [
+    {
+     "id": "a-0",
+     "start": {
+      "x": 0,
+      "y": 0
+     },
+     "end": {
+      "x": 400,
+      "y": 0
+     },
+     "thickness": 15,
+     "height": 250,
+     "color": "#eeeeee"
+    },
+    {
+     "id": "a-1",
+     "start": {
+      "x": 400,
+      "y": 0
+     },
+     "end": {
+      "x": 400,
+      "y": 300
+     },
+     "thickness": 15,
+     "height": 250,
+     "color": "#eeeeee"
+    },
+    {
+     "id": "a-2",
+     "start": {
+      "x": 400,
+      "y": 300
+     },
+     "end": {
+      "x": 0,
+      "y": 300
+     },
+     "thickness": 15,
+     "height": 250,
+     "color": "#eeeeee"
+    },
+    {
+     "id": "a-3",
+     "start": {
+      "x": 0,
+      "y": 300
+     },
+     "end": {
+      "x": 0,
+      "y": 0
+     },
+     "thickness": 15,
+     "height": 250,
+     "color": "#eeeeee"
+    }
+   ],
+   "rooms": [],
+   "doors": [],
+   "windows": [],
+   "furniture": [
+    {
+     "id": "compat-gabarit-bookcase",
+     "catalogId": "atelier",
+     "position": {
+      "x": 50,
+      "y": 100
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelier": {
+      "version": 1,
+      "name": "gabarit bookcase",
+      "template": {
+       "id": "bookcase",
+       "params": {
+        "width": 800,
+        "height": 2000,
+        "depth": 300,
+        "columns": 1,
+        "shelvesPerColumn": 4,
+        "shelfHeights": "",
+        "movableShelves": true,
+        "back": "applied",
+        "plinth": 70,
+        "material": "chipboard-melamine-18",
+        "backMaterial": "hardboard-3"
+       }
+      },
+      "modelHash": "06b1a8707278bd"
+     }
+    },
+    {
+     "id": "compat-gabarit-balcony-cabinet",
+     "catalogId": "atelier",
+     "position": {
+      "x": 110,
+      "y": 100
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelier": {
+      "version": 1,
+      "name": "gabarit balcony-cabinet",
+      "template": {
+       "id": "balcony-cabinet",
+       "params": {
+        "palletLength": 1200,
+        "palletWidth": 800,
+        "palletHeight": 144,
+        "overhang": 20,
+        "height": 900,
+        "doors": 2,
+        "shelf": true,
+        "feet": "adjustable",
+        "material": "plywood-ext-18"
+       }
+      },
+      "modelHash": "028df53a0d62c0"
+     }
+    },
+    {
+     "id": "compat-gabarit-wall-shelves",
+     "catalogId": "atelier",
+     "position": {
+      "x": 170,
+      "y": 100
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelier": {
+      "version": 1,
+      "name": "gabarit wall-shelves",
+      "template": {
+       "id": "wall-shelves",
+       "params": {
+        "length": 800,
+        "depth": 200,
+        "levels": 3,
+        "spacing": 350,
+        "firstHeight": 1000,
+        "heights": "",
+        "material": "chipboard-melamine-18",
+        "wall": "concrete"
+       }
+      },
+      "modelHash": "1973c57486dc92"
+     }
+    },
+    {
+     "id": "compat-gabarit-kitchen-bar",
+     "catalogId": "atelier",
+     "position": {
+      "x": 230,
+      "y": 100
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelier": {
+      "version": 1,
+      "name": "gabarit kitchen-bar",
+      "template": {
+       "id": "kitchen-bar",
+       "params": {
+        "width": 1200,
+        "depth": 580,
+        "height": 900,
+        "doors": 2,
+        "overhangSide": "right",
+        "overhang": 300,
+        "material": "chipboard-melamine-18"
+       }
+      },
+      "modelHash": "0f1b744b23f4d4"
+     }
+    },
+    {
+     "id": "compat-gabarit-pallet-daybed",
+     "catalogId": "atelier",
+     "position": {
+      "x": 290,
+      "y": 100
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelier": {
+      "version": 1,
+      "name": "gabarit pallet-daybed",
+      "template": {
+       "id": "pallet-daybed",
+       "params": {
+        "palletLength": 1200,
+        "palletWidth": 800,
+        "palletHeight": 144,
+        "height": 450,
+        "batten": "batten-treated-c3-36x36"
+       }
+      },
+      "modelHash": "0cc5e8749a4c85"
+     }
+    },
+    {
+     "id": "compat-gabarit-survey-object",
+     "catalogId": "atelier",
+     "position": {
+      "x": 350,
+      "y": 100
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelier": {
+      "version": 1,
+      "name": "gabarit survey-object",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 800,
+        "height": 600,
+        "depth": 100,
+        "elevation": 150,
+        "shape": "box",
+        "color": "#d1d5db",
+        "accent": "#1a1a1a"
+       }
+      },
+      "modelHash": "09aea8b77696f4"
+     }
+    },
+    {
+     "id": "compat-lib-canape",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "canape",
+     "details": {
+      "note": "MESURE : Canape cuir noir"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Canape cuir noir",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 1860,
+        "depth": 900,
+        "height": 740,
+        "elevation": 0,
+        "color": "#2b2b2b",
+        "shape": "sofa",
+        "accent": "#857f7a"
+       }
+      },
+      "modelHash": "141087a047c9c5"
+     }
+    },
+    {
+     "id": "compat-lib-fauteuil-rotin",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "fauteuil-rotin",
+     "details": {
+      "note": "ESTIME sur photo : Fauteuil en rotin"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Fauteuil en rotin",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 580,
+        "depth": 650,
+        "height": 900,
+        "elevation": 0,
+        "color": "#d2b07a",
+        "shape": "rattan-armchair",
+        "accent": "#ece6da"
+       }
+      },
+      "modelHash": "15a88714774b10"
+     }
+    },
+    {
+     "id": "compat-lib-chaise-noire",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "chaise-noire",
+     "details": {
+      "note": "ESTIME sur photo : Chaise noire"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Chaise noire",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 420,
+        "depth": 450,
+        "height": 850,
+        "elevation": 0,
+        "color": "#222222",
+        "shape": "chair"
+       }
+      },
+      "modelHash": "1672b0f1e32eff"
+     }
+    },
+    {
+     "id": "compat-lib-tabouret-noir",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "tabouret-noir",
+     "details": {
+      "note": "ESTIME sur photo : Tabouret haut noir"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Tabouret haut noir",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 350,
+        "depth": 350,
+        "height": 650,
+        "elevation": 0,
+        "color": "#1f1f1f",
+        "shape": "stool",
+        "accent": "#1a1a1a"
+       }
+      },
+      "modelHash": "033bc39d9e6316"
+     }
+    },
+    {
+     "id": "compat-lib-table-basse",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "table-basse",
+     "details": {
+      "note": "ESTIME sur photo : Table basse en bois massif"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Table basse en bois massif",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 1100,
+        "depth": 650,
+        "height": 450,
+        "elevation": 0,
+        "color": "#cdb38f",
+        "shape": "coffee-table"
+       }
+      },
+      "modelHash": "1f2dbbdff47c76"
+     }
+    },
+    {
+     "id": "compat-lib-table-ronde",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "table-ronde",
+     "details": {
+      "note": "ESTIME sur photo : Table ronde en bois (bureau) (diametre 161 mesure)"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Table ronde en bois (bureau)",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 1610,
+        "depth": 1610,
+        "height": 750,
+        "elevation": 0,
+        "color": "#5a3a22",
+        "shape": "round-table"
+       }
+      },
+      "modelHash": "13e81c406929b0"
+     }
+    },
+    {
+     "id": "compat-lib-console-noire",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "console-noire",
+     "details": {
+      "note": "ESTIME sur photo : Console noire (hi-fi)"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Console noire (hi-fi)",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 900,
+        "depth": 350,
+        "height": 700,
+        "elevation": 0,
+        "color": "#1f1f1f",
+        "shape": "console"
+       }
+      },
+      "modelHash": "1ba20085bbef9c"
+     }
+    },
+    {
+     "id": "compat-lib-sellette",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "sellette",
+     "details": {
+      "note": "ESTIME sur photo : Sellette noire"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Sellette noire",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 300,
+        "depth": 300,
+        "height": 600,
+        "elevation": 0,
+        "color": "#2a2a2a",
+        "shape": "plant-stand"
+       }
+      },
+      "modelHash": "12de6a7d597ebf"
+     }
+    },
+    {
+     "id": "compat-lib-bibliotheque-blanche",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "bibliotheque-blanche",
+     "details": {
+      "note": "ESTIME sur photo : Bibliotheque blanche etroite"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Bibliotheque blanche etroite",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 400,
+        "depth": 280,
+        "height": 2020,
+        "elevation": 0,
+        "color": "#f4f4f4",
+        "shape": "bookshelf",
+        "accent": "#e6e4de"
+       }
+      },
+      "modelHash": "0cad4bafc17d38"
+     }
+    },
+    {
+     "id": "compat-lib-etagere-epices",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "etagere-epices",
+     "details": {
+      "note": "ESTIME sur photo : Etagere a epices en bois"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Etagere a epices en bois",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 500,
+        "depth": 200,
+        "height": 750,
+        "elevation": 0,
+        "color": "#3b2a1e",
+        "shape": "rack"
+       }
+      },
+      "modelHash": "07b627f35a9bd1"
+     }
+    },
+    {
+     "id": "compat-lib-etageres-murales",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "etageres-murales",
+     "details": {
+      "note": "ESTIME sur photo : Etageres murales sur equerres (Longueur, profondeur et hauteur de chaque tablette reglables (onglet Atelier))"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Etageres murales",
+      "template": {
+       "id": "wall-shelves",
+       "params": {}
+      },
+      "modelHash": "0c257ca3422c77"
+     }
+    },
+    {
+     "id": "compat-lib-bibliotheque-a-construire",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "bibliotheque-a-construire",
+     "details": {
+      "note": "ESTIME sur photo : Bibliotheque a construire (Largeur, hauteur, profondeur, colonnes et hauteur de chaque tablette reglables (onglet Atelier))"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Bibliotheque",
+      "template": {
+       "id": "bookcase",
+       "params": {}
+      },
+      "modelHash": "177c37b64b4ca7"
+     }
+    },
+    {
+     "id": "compat-lib-piano-numerique",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "piano-numerique",
+     "details": {
+      "note": "ESTIME sur photo : Piano numerique (cache par un tissu jaune sur les photos ; pupitre leve compris)"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Piano numerique",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 1360,
+        "depth": 420,
+        "height": 950,
+        "elevation": 0,
+        "color": "#1c1a19",
+        "shape": "digital-piano",
+        "accent": "#b8954a"
+       }
+      },
+      "modelHash": "1622620b9bf9a8"
+     }
+    },
+    {
+     "id": "compat-lib-guitare-folk",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "guitare-folk",
+     "details": {
+      "note": "ESTIME sur photo : Guitare folk sur stand"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Guitare folk sur stand",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 400,
+        "depth": 350,
+        "height": 1050,
+        "elevation": 0,
+        "color": "#d9a75b",
+        "shape": "guitar",
+        "accent": "#2a2a2a"
+       }
+      },
+      "modelHash": "006f18e79c70c4"
+     }
+    },
+    {
+     "id": "compat-lib-guitare-electrique",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "guitare-electrique",
+     "details": {
+      "note": "ESTIME sur photo : Guitare electrique sur stand"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Guitare electrique sur stand",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 380,
+        "depth": 350,
+        "height": 1000,
+        "elevation": 0,
+        "color": "#7a3b1c",
+        "shape": "electric-guitar",
+        "accent": "#2a2a2a"
+       }
+      },
+      "modelHash": "1954cecf6d3327"
+     }
+    },
+    {
+     "id": "compat-lib-enceinte-monitor",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "enceinte-monitor",
+     "details": {
+      "note": "ESTIME sur photo : Enceinte de monitoring"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Enceinte de monitoring",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 200,
+        "depth": 250,
+        "height": 300,
+        "elevation": 0,
+        "color": "#222222",
+        "shape": "monitor-speaker",
+        "accent": "#c0703a"
+       }
+      },
+      "modelHash": "099f28ec09e983"
+     }
+    },
+    {
+     "id": "compat-lib-ampli",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "ampli",
+     "details": {
+      "note": "ESTIME sur photo : Ampli hi-fi"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Ampli hi-fi",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 430,
+        "depth": 300,
+        "height": 80,
+        "elevation": 0,
+        "color": "#111111",
+        "shape": "amplifier"
+       }
+      },
+      "modelHash": "0d096bf7ef15cf"
+     }
+    },
+    {
+     "id": "compat-lib-enceinte-pied",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "enceinte-pied",
+     "details": {
+      "note": "ESTIME sur photo : Enceinte sur pied"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Enceinte sur pied",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 300,
+        "depth": 300,
+        "height": 1150,
+        "elevation": 0,
+        "color": "#222222",
+        "shape": "speaker-stand",
+        "accent": "#2a2a2a"
+       }
+      },
+      "modelHash": "1f4695350dcecd"
+     }
+    },
+    {
+     "id": "compat-lib-dracaena",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "dracaena",
+     "details": {
+      "note": "ESTIME sur photo : Grande plante (dracaena)"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Grande plante (dracaena)",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 500,
+        "depth": 500,
+        "height": 1700,
+        "elevation": 0,
+        "color": "#3d6b35",
+        "shape": "dracaena",
+        "accent": "#5a5550"
+       }
+      },
+      "modelHash": "0559db300c2b08"
+     }
+    },
+    {
+     "id": "compat-lib-avocatier",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "avocatier",
+     "details": {
+      "note": "ESTIME sur photo : Avocatier"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Avocatier",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 600,
+        "depth": 600,
+        "height": 1500,
+        "elevation": 0,
+        "color": "#4f7d3a",
+        "shape": "avocado-tree",
+        "accent": "#5a3322"
+       }
+      },
+      "modelHash": "1f2cd1768f46bb"
+     }
+    },
+    {
+     "id": "compat-lib-plante-pot",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "plante-pot",
+     "details": {
+      "note": "ESTIME sur photo : Petite plante en pot"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Petite plante en pot",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 250,
+        "depth": 250,
+        "height": 400,
+        "elevation": 0,
+        "color": "#4f8a3a",
+        "shape": "potted-plant",
+        "accent": "#b5532d"
+       }
+      },
+      "modelHash": "09462718c24761"
+     }
+    },
+    {
+     "id": "compat-lib-coleus",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "coleus",
+     "details": {
+      "note": "ESTIME sur photo : Coleus rouge en pot"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Coleus rouge en pot",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 350,
+        "depth": 350,
+        "height": 400,
+        "elevation": 0,
+        "color": "#b8324a",
+        "shape": "potted-plant",
+        "accent": "#8a5a3a"
+       }
+      },
+      "modelHash": "0579667b1a4ae2"
+     }
+    },
+    {
+     "id": "compat-lib-plante-araignee",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "plante-araignee",
+     "details": {
+      "note": "ESTIME sur photo : Plante araignee"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Plante araignee",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 500,
+        "depth": 500,
+        "height": 450,
+        "elevation": 0,
+        "color": "#6f9a45",
+        "shape": "spider-plant",
+        "accent": "#c9b59a"
+       }
+      },
+      "modelHash": "13f15a4127e78b"
+     }
+    },
+    {
+     "id": "compat-lib-monstera",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "monstera",
+     "details": {
+      "note": "ESTIME sur photo : Monstera en pot"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Monstera en pot",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 550,
+        "depth": 450,
+        "height": 550,
+        "elevation": 0,
+        "color": "#2f5a2a",
+        "shape": "monstera",
+        "accent": "#ece8de"
+       }
+      },
+      "modelHash": "1435faddede545"
+     }
+    },
+    {
+     "id": "compat-lib-pothos-suspendu",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "pothos-suspendu",
+     "details": {
+      "note": "ESTIME sur photo : Pothos en suspension macrame"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Pothos en suspension macrame",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 300,
+        "depth": 300,
+        "height": 900,
+        "elevation": 1100,
+        "color": "#4f8a3a",
+        "shape": "hanging-plant",
+        "accent": "#3aa59a"
+       }
+      },
+      "modelHash": "1b7bf60beb22d5"
+     }
+    },
+    {
+     "id": "compat-lib-bouquet-seche",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "bouquet-seche",
+     "details": {
+      "note": "ESTIME sur photo : Grand bouquet de fleurs sechees"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Grand bouquet de fleurs sechees",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 450,
+        "depth": 450,
+        "height": 800,
+        "elevation": 0,
+        "color": "#b79a72",
+        "shape": "dried-bouquet",
+        "accent": "#d8cbb3"
+       }
+      },
+      "modelHash": "0933c894415903"
+     }
+    },
+    {
+     "id": "compat-lib-lampadaire",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "lampadaire",
+     "details": {
+      "note": "ESTIME sur photo : Lampadaire noir"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Lampadaire noir",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 300,
+        "depth": 300,
+        "height": 1800,
+        "elevation": 0,
+        "color": "#222222",
+        "shape": "torchiere"
+       }
+      },
+      "modelHash": "03fdda2bb50091"
+     }
+    },
+    {
+     "id": "compat-lib-lampe-lave",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "lampe-lave",
+     "details": {
+      "note": "ESTIME sur photo : Lampe a lave bleue"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Lampe a lave bleue",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 120,
+        "depth": 120,
+        "height": 400,
+        "elevation": 0,
+        "color": "#2f6fd6",
+        "shape": "lava-lamp",
+        "accent": "#b8bcc4"
+       }
+      },
+      "modelHash": "162383bcbcbecd"
+     }
+    },
+    {
+     "id": "compat-lib-suspension-verte",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "suspension-verte",
+     "details": {
+      "note": "ESTIME sur photo : Suspension en verre vert (globe de 30 cm, cordon compris jusqu'au plafond a 303 cm)"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Suspension en verre vert",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 250,
+        "depth": 250,
+        "height": 1030,
+        "elevation": 2000,
+        "color": "#4d6b3c",
+        "shape": "pendant-globe",
+        "accent": "#111111"
+       }
+      },
+      "modelHash": "05b31b4c98381d"
+     }
+    },
+    {
+     "id": "compat-lib-suspension-couloir",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "suspension-couloir",
+     "details": {
+      "note": "ESTIME sur photo : Suspension du couloir (globe clair, cordon jusqu au plafond)"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Suspension du couloir",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 250,
+        "depth": 250,
+        "height": 1030,
+        "elevation": 2000,
+        "color": "#d9cdb0",
+        "shape": "pendant-globe",
+        "accent": "#8a6a3a"
+       }
+      },
+      "modelHash": "12193b925eb32f"
+     }
+    },
+    {
+     "id": "compat-lib-rosace",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "rosace",
+     "details": {
+      "note": "ESTIME sur photo : Rosace de plafond (dessus au plafond (303 cm))"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Rosace de plafond",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 450,
+        "depth": 450,
+        "height": 40,
+        "elevation": 2990,
+        "color": "#f1eee8",
+        "shape": "ceiling-rose",
+        "accent": "#f1eee8"
+       }
+      },
+      "modelHash": "158b2f5e1b2565"
+     }
+    },
+    {
+     "id": "compat-lib-vase-poisson",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "vase-poisson",
+     "details": {
+      "note": "ESTIME sur photo : Pichet poisson rouge"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Pichet poisson rouge",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 150,
+        "depth": 150,
+        "height": 250,
+        "elevation": 0,
+        "color": "#d0201b",
+        "shape": "fish-pitcher"
+       }
+      },
+      "modelHash": "10197ef83265c0"
+     }
+    },
+    {
+     "id": "compat-lib-vase-bleu",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "vase-bleu",
+     "details": {
+      "note": "ESTIME sur photo : Petit vase bleu"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Petit vase bleu",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 100,
+        "depth": 100,
+        "height": 150,
+        "elevation": 0,
+        "color": "#7fb3c9",
+        "shape": "ribbed-vase"
+       }
+      },
+      "modelHash": "1c2096b8f8f439"
+     }
+    },
+    {
+     "id": "compat-lib-tableau-cuisine",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "tableau-cuisine",
+     "details": {
+      "note": "ESTIME sur photo : Tableau encadre (cuisine)"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Tableau encadre (cuisine)",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 500,
+        "depth": 30,
+        "height": 720,
+        "elevation": 1500,
+        "color": "#b07a46",
+        "shape": "framed-art",
+        "accent": "#efe9dc"
+       }
+      },
+      "modelHash": "07aa9dd1766e7d"
+     }
+    },
+    {
+     "id": "compat-lib-tableau-botanique",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "tableau-botanique",
+     "details": {
+      "note": "ESTIME sur photo : Dessin botanique encadre"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Dessin botanique encadre",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 420,
+        "depth": 30,
+        "height": 360,
+        "elevation": 1400,
+        "color": "#4b3d47",
+        "shape": "botanical-print",
+        "accent": "#ece6d6"
+       }
+      },
+      "modelHash": "182919c620bb5e"
+     }
+    },
+    {
+     "id": "compat-lib-coussin-blanc",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "coussin-blanc",
+     "details": {
+      "note": "ESTIME sur photo : Coussin blanc a dessin"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Coussin blanc a dessin",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 450,
+        "depth": 150,
+        "height": 450,
+        "elevation": 0,
+        "color": "#f2efe8",
+        "shape": "cushion",
+        "accent": "#1e1e1e"
+       }
+      },
+      "modelHash": "10e454885a58df"
+     }
+    },
+    {
+     "id": "compat-lib-coussin-noir",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "coussin-noir",
+     "details": {
+      "note": "ESTIME sur photo : Coussin noir"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Coussin noir",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 450,
+        "depth": 150,
+        "height": 450,
+        "elevation": 0,
+        "color": "#1b1b1b",
+        "shape": "cushion",
+        "accent": "#1b1b1b"
+       }
+      },
+      "modelHash": "0a2816f0bc07d8"
+     }
+    },
+    {
+     "id": "compat-lib-ordinateur-argent",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "ordinateur-argent",
+     "details": {
+      "note": "ESTIME sur photo : Ordinateur portable argent"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Ordinateur portable argent",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 340,
+        "depth": 300,
+        "height": 230,
+        "elevation": 0,
+        "color": "#b8bbbf",
+        "shape": "laptop",
+        "accent": "#dde6f0"
+       }
+      },
+      "modelHash": "1a221c350517d6"
+     }
+    },
+    {
+     "id": "compat-lib-ordinateur-noir",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "ordinateur-noir",
+     "details": {
+      "note": "ESTIME sur photo : Ordinateur portable noir"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Ordinateur portable noir",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 360,
+        "depth": 310,
+        "height": 240,
+        "elevation": 0,
+        "color": "#232323",
+        "shape": "laptop",
+        "accent": "#1d2228"
+       }
+      },
+      "modelHash": "0a8a052d15c12c"
+     }
+    },
+    {
+     "id": "compat-lib-assiette-bleue",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "assiette-bleue",
+     "details": {
+      "note": "ESTIME sur photo : Assiette bleue"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Assiette bleue",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 260,
+        "depth": 260,
+        "height": 20,
+        "elevation": 0,
+        "color": "#4f8fc0",
+        "shape": "plate",
+        "accent": "#4f8fc0"
+       }
+      },
+      "modelHash": "0dad3890542507"
+     }
+    },
+    {
+     "id": "compat-lib-tasse",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "tasse",
+     "details": {
+      "note": "ESTIME sur photo : Tasse"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Tasse",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 120,
+        "depth": 90,
+        "height": 100,
+        "elevation": 0,
+        "color": "#e8e2d6",
+        "shape": "mug",
+        "accent": "#7a4a2a"
+       }
+      },
+      "modelHash": "03aa66632239fb"
+     }
+    },
+    {
+     "id": "compat-lib-livres-cuisine",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "livres-cuisine",
+     "details": {
+      "note": "ESTIME sur photo : Livres de cuisine"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Livres de cuisine",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 350,
+        "depth": 220,
+        "height": 280,
+        "elevation": 0,
+        "color": "#e8c32a",
+        "shape": "book-row",
+        "accent": "#e98fb8"
+       }
+      },
+      "modelHash": "1b688d1b521006"
+     }
+    },
+    {
+     "id": "compat-lib-carton",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "carton",
+     "details": {
+      "note": "ESTIME sur photo : Carton ouvert (rabats ouverts compris)"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Carton ouvert",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 580,
+        "depth": 560,
+        "height": 520,
+        "elevation": 0,
+        "color": "#c8a57a",
+        "shape": "cardboard-box",
+        "accent": "#f4f2ee"
+       }
+      },
+      "modelHash": "0fa2e6d380bd73"
+     }
+    },
+    {
+     "id": "compat-lib-parapluie",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "parapluie",
+     "details": {
+      "note": "ESTIME sur photo : Parapluie canne"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Parapluie canne",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 120,
+        "depth": 80,
+        "height": 880,
+        "elevation": 0,
+        "color": "#d8dde0",
+        "shape": "umbrella",
+        "accent": "#c9a47a"
+       }
+      },
+      "modelHash": "123dac0f135ae7"
+     }
+    },
+    {
+     "id": "compat-lib-miroir-pied",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "miroir-pied",
+     "details": {
+      "note": "ESTIME sur photo : Miroir pose au sol"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Miroir pose au sol",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 400,
+        "depth": 30,
+        "height": 1500,
+        "elevation": 0,
+        "color": "#151515",
+        "shape": "floor-mirror",
+        "accent": "#d5dade"
+       }
+      },
+      "modelHash": "1e5a1173f0a55b"
+     }
+    },
+    {
+     "id": "compat-lib-portrait-peint",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "portrait-peint",
+     "details": {
+      "note": "ESTIME sur photo : Portrait peint (toile posee)"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Portrait peint (toile posee)",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 280,
+        "depth": 30,
+        "height": 240,
+        "elevation": 0,
+        "color": "#c4502b",
+        "shape": "painted-portrait",
+        "accent": "#3a2418"
+       }
+      },
+      "modelHash": "18041110664a38"
+     }
+    },
+    {
+     "id": "compat-lib-micro-ondes",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "micro-ondes",
+     "details": {
+      "note": "ESTIME sur photo : Micro-ondes"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Micro-ondes",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 460,
+        "depth": 350,
+        "height": 260,
+        "elevation": 0,
+        "color": "#222222",
+        "shape": "microwave",
+        "accent": "#b8bcc0"
+       }
+      },
+      "modelHash": "0606d129ce8800"
+     }
+    },
+    {
+     "id": "compat-lib-bouilloire",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "bouilloire",
+     "details": {
+      "note": "ESTIME sur photo : Bouilloire rouge"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Bouilloire rouge",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 200,
+        "depth": 150,
+        "height": 250,
+        "elevation": 0,
+        "color": "#b0202a",
+        "shape": "kettle",
+        "accent": "#1a1a1a"
+       }
+      },
+      "modelHash": "1edfec641cb4e4"
+     }
+    },
+    {
+     "id": "compat-lib-cafetiere",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "cafetiere",
+     "details": {
+      "note": "ESTIME sur photo : Cafetiere"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Cafetiere",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 200,
+        "depth": 200,
+        "height": 350,
+        "elevation": 0,
+        "color": "#2a2a2a",
+        "shape": "coffee-maker",
+        "accent": "#c0c4c8"
+       }
+      },
+      "modelHash": "0f97deb75a79e7"
+     }
+    },
+    {
+     "id": "compat-lib-poubelle",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "poubelle",
+     "details": {
+      "note": "ESTIME sur photo : Poubelle inox"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Poubelle inox",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 300,
+        "depth": 300,
+        "height": 650,
+        "elevation": 0,
+        "color": "#c8cacc",
+        "shape": "pedal-bin",
+        "accent": "#1a1a1a"
+       }
+      },
+      "modelHash": "18cb33f5d03c2b"
+     }
+    },
+    {
+     "id": "compat-lib-frigo",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "frigo",
+     "details": {
+      "note": "ESTIME sur photo : Refrigerateur-congelateur"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Refrigerateur-congelateur",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 550,
+        "depth": 580,
+        "height": 1450,
+        "elevation": 0,
+        "color": "#efece2",
+        "shape": "fridge-freezer",
+        "accent": "#c9b48a"
+       }
+      },
+      "modelHash": "1edbf2a1aa27c8"
+     }
+    },
+    {
+     "id": "compat-lib-plaque-cuisson",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "plaque-cuisson",
+     "details": {
+      "note": "ESTIME sur photo : Plaque de cuisson induction"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Plaque de cuisson induction",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 580,
+        "depth": 340,
+        "height": 20,
+        "elevation": 0,
+        "color": "#141414",
+        "shape": "cooktop",
+        "accent": "#8a8a8a"
+       }
+      },
+      "modelHash": "02bb4d7b4781da"
+     }
+    },
+    {
+     "id": "compat-lib-friteuse",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "friteuse",
+     "details": {
+      "note": "ESTIME sur photo : Friteuse a air"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Friteuse a air",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 300,
+        "depth": 350,
+        "height": 320,
+        "elevation": 0,
+        "color": "#1c1c1c",
+        "shape": "air-fryer",
+        "accent": "#4a4d52"
+       }
+      },
+      "modelHash": "04895bfa60544a"
+     }
+    },
+    {
+     "id": "compat-lib-theiere",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "theiere",
+     "details": {
+      "note": "ESTIME sur photo : Theiere grise"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Theiere grise",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 200,
+        "depth": 150,
+        "height": 180,
+        "elevation": 0,
+        "color": "#8e9193",
+        "shape": "teapot",
+        "accent": "#6f7274"
+       }
+      },
+      "modelHash": "082878b9e861cc"
+     }
+    },
+    {
+     "id": "compat-lib-pot-ustensiles",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "pot-ustensiles",
+     "details": {
+      "note": "ESTIME sur photo : Pot a ustensiles"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Pot a ustensiles",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 120,
+        "depth": 120,
+        "height": 300,
+        "elevation": 0,
+        "color": "#2b2b2b",
+        "shape": "utensil-crock",
+        "accent": "#b98a55"
+       }
+      },
+      "modelHash": "06ea90d0d6f865"
+     }
+    },
+    {
+     "id": "compat-lib-corbeille-fruits",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "corbeille-fruits",
+     "details": {
+      "note": "ESTIME sur photo : Corbeille de fruits"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Corbeille de fruits",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 280,
+        "depth": 280,
+        "height": 180,
+        "elevation": 0,
+        "color": "#8a8a8a",
+        "shape": "fruit-bowl",
+        "accent": "#e8781e"
+       }
+      },
+      "modelHash": "1bffe08bd5e0f8"
+     }
+    },
+    {
+     "id": "compat-lib-potiron",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "potiron",
+     "details": {
+      "note": "ESTIME sur photo : Potiron"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Potiron",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 200,
+        "depth": 200,
+        "height": 150,
+        "elevation": 0,
+        "color": "#e07a26",
+        "shape": "pumpkin",
+        "accent": "#6e6a3c"
+       }
+      },
+      "modelHash": "0f9b05a330d63b"
+     }
+    },
+    {
+     "id": "compat-lib-bocal",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "bocal",
+     "details": {
+      "note": "ESTIME sur photo : Bocal en verre"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Bocal en verre",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 120,
+        "depth": 120,
+        "height": 280,
+        "elevation": 0,
+        "color": "#e3c46a",
+        "shape": "glass-jar",
+        "accent": "#c9a06a"
+       }
+      },
+      "modelHash": "0aee00f02e7df9"
+     }
+    },
+    {
+     "id": "compat-lib-planche",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "planche",
+     "details": {
+      "note": "ESTIME sur photo : Planche a decouper"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Planche a decouper",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 300,
+        "depth": 20,
+        "height": 400,
+        "elevation": 0,
+        "color": "#f2f0ea",
+        "shape": "cutting-board",
+        "accent": "#cfc8b8"
+       }
+      },
+      "modelHash": "1299fb89b7816d"
+     }
+    },
+    {
+     "id": "compat-lib-corbeille-osier",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "corbeille-osier",
+     "details": {
+      "note": "ESTIME sur photo : Corbeille en osier"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Corbeille en osier",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 300,
+        "depth": 250,
+        "height": 150,
+        "elevation": 0,
+        "color": "#b88a4f",
+        "shape": "storage-basket",
+        "accent": "#efb3c1"
+       }
+      },
+      "modelHash": "1d63123fb0c288"
+     }
+    },
+    {
+     "id": "compat-lib-table-balcon",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "table-balcon",
+     "details": {
+      "note": "ESTIME sur photo : Table pliante a lattes"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Table pliante a lattes",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 550,
+        "depth": 540,
+        "height": 700,
+        "elevation": 0,
+        "color": "#a39581",
+        "shape": "bistro-table",
+        "accent": "#1f1f1f"
+       }
+      },
+      "modelHash": "16576c747e3182"
+     }
+    },
+    {
+     "id": "compat-lib-chaise-balcon",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "chaise-balcon",
+     "details": {
+      "note": "ESTIME sur photo : Chaise pliante a lattes"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Chaise pliante a lattes",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 400,
+        "depth": 400,
+        "height": 790,
+        "elevation": 0,
+        "color": "#a39581",
+        "shape": "bistro-chair",
+        "accent": "#1f1f1f"
+       }
+      },
+      "modelHash": "11604af06cb9e6"
+     }
+    },
+    {
+     "id": "compat-lib-chaise-repliee",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "chaise-repliee",
+     "details": {
+      "note": "ESTIME sur photo : Chaise pliante repliee"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Chaise pliante repliee",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 400,
+        "depth": 80,
+        "height": 850,
+        "elevation": 0,
+        "color": "#a39581",
+        "shape": "folded-chair",
+        "accent": "#1f1f1f"
+       }
+      },
+      "modelHash": "0c8511fb37d674"
+     }
+    },
+    {
+     "id": "compat-lib-etendoir",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "etendoir",
+     "details": {
+      "note": "ESTIME sur photo : Etendoir a linge"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Etendoir a linge",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 800,
+        "depth": 550,
+        "height": 950,
+        "elevation": 0,
+        "color": "#f2f2f2",
+        "shape": "drying-rack",
+        "accent": "#2a2d34"
+       }
+      },
+      "modelHash": "08b1879009770a"
+     }
+    },
+    {
+     "id": "compat-lib-balai",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "balai",
+     "details": {
+      "note": "ESTIME sur photo : Balai brosse"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Balai brosse",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 300,
+        "depth": 80,
+        "height": 1250,
+        "elevation": 0,
+        "color": "#6b4e3a",
+        "shape": "broom",
+        "accent": "#e8e8e8"
+       }
+      },
+      "modelHash": "0e3e424d4cab23"
+     }
+    },
+    {
+     "id": "compat-lib-balai-franges",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "balai-franges",
+     "details": {
+      "note": "ESTIME sur photo : Balai a franges"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Balai a franges",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 300,
+        "depth": 250,
+        "height": 1250,
+        "elevation": 0,
+        "color": "#d6d0c2",
+        "shape": "mop",
+        "accent": "#8fc3d8"
+       }
+      },
+      "modelHash": "1c786a69e95d3d"
+     }
+    },
+    {
+     "id": "compat-lib-seau",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "seau",
+     "details": {
+      "note": "ESTIME sur photo : Seau bleu"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Seau bleu",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 300,
+        "depth": 300,
+        "height": 280,
+        "elevation": 0,
+        "color": "#8ec5dc",
+        "shape": "bucket",
+        "accent": "#8ec5dc"
+       }
+      },
+      "modelHash": "1baab10d3d3199"
+     }
+    },
+    {
+     "id": "compat-lib-caisse-verte",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "caisse-verte",
+     "details": {
+      "note": "ESTIME sur photo : Caisse plastique verte"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Caisse plastique verte",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 400,
+        "depth": 300,
+        "height": 150,
+        "elevation": 0,
+        "color": "#2f8a4a",
+        "shape": "crate",
+        "accent": "#2f8a4a"
+       }
+      },
+      "modelHash": "19333c00e55129"
+     }
+    },
+    {
+     "id": "compat-lib-bac-noir",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "bac-noir",
+     "details": {
+      "note": "ESTIME sur photo : Grand bac noir"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Grand bac noir",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 450,
+        "depth": 450,
+        "height": 750,
+        "elevation": 0,
+        "color": "#1c1c1c",
+        "shape": "storage-bin",
+        "accent": "#4a4e55"
+       }
+      },
+      "modelHash": "13b761d82d325f"
+     }
+    },
+    {
+     "id": "compat-lib-hublot",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "hublot",
+     "details": {
+      "note": "ESTIME sur photo : Hublot de plafond (dessus au plafond du balcon)"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Hublot de plafond",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 280,
+        "depth": 280,
+        "height": 100,
+        "elevation": 2500,
+        "color": "#f4f1ea",
+        "shape": "bulkhead-light",
+        "accent": "#d8d8d4"
+       }
+      },
+      "modelHash": "1740354f991410"
+     }
+    },
+    {
+     "id": "compat-lib-aloe",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "aloe",
+     "details": {
+      "note": "ESTIME sur photo : Aloe en pot"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Aloe en pot",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 450,
+        "depth": 450,
+        "height": 450,
+        "elevation": 0,
+        "color": "#6f9a5a",
+        "shape": "aloe",
+        "accent": "#b5532d"
+       }
+      },
+      "modelHash": "12ff864782b52d"
+     }
+    },
+    {
+     "id": "compat-lib-yucca",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "yucca",
+     "details": {
+      "note": "ESTIME sur photo : Yucca en pot"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Yucca en pot",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 400,
+        "depth": 400,
+        "height": 1100,
+        "elevation": 0,
+        "color": "#4f7a3a",
+        "shape": "dracaena",
+        "accent": "#b5532d"
+       }
+      },
+      "modelHash": "08b9d1c02e1e54"
+     }
+    },
+    {
+     "id": "compat-lib-pot-terre",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "pot-terre",
+     "details": {
+      "note": "ESTIME sur photo : Pot en terre cuite vide"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Pot en terre cuite vide",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 220,
+        "depth": 220,
+        "height": 200,
+        "elevation": 0,
+        "color": "#b5602f",
+        "shape": "flower-pot",
+        "accent": "#9a4f28"
+       }
+      },
+      "modelHash": "14e2da678e2884"
+     }
+    },
+    {
+     "id": "compat-lib-pot-vert",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "pot-vert",
+     "details": {
+      "note": "ESTIME sur photo : Pot vert"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Pot vert",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 220,
+        "depth": 220,
+        "height": 200,
+        "elevation": 0,
+        "color": "#8cc43c",
+        "shape": "flower-pot",
+        "accent": "#7ab030"
+       }
+      },
+      "modelHash": "05e7002eb0af09"
+     }
+    },
+    {
+     "id": "compat-lib-tradescantia",
+     "position": {
+      "x": 100,
+      "y": 200
+     },
+     "rotation": 0,
+     "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "atelierLib": "tradescantia",
+     "details": {
+      "note": "ESTIME sur photo : Tradescantia en pot accroche"
+     },
+     "catalogId": "atelier",
+     "atelier": {
+      "version": 1,
+      "name": "Tradescantia en pot accroche",
+      "template": {
+       "id": "survey-object",
+       "params": {
+        "width": 300,
+        "depth": 300,
+        "height": 600,
+        "elevation": 1300,
+        "color": "#7a3d7a",
+        "shape": "hanging-plant",
+        "accent": "#1a1a1a"
+       }
+      },
+      "modelHash": "12cd1410053bb2"
+     }
+    }
+   ],
+   "stairs": [],
+   "columns": [],
+   "guides": [],
+   "measurements": [],
+   "annotations": [],
+   "textAnnotations": [],
+   "groups": []
+  }
+ ],
+ "activeFloorId": "39mbteio",
+ "createdAt": "2026-12-03T08:34:03.419Z",
+ "updatedAt": "2026-12-03T08:34:03.420Z"
+}

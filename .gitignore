@@ -33,6 +33,8 @@ vite.config.ts.timestamp-*
 # Open Workshop : vos plans (miroir du pont agent) et vos photos de releve restent sur votre machine
 /plans/*.json
 /releves/
+# Dossier de vos donnees hors du depot (voir tooling/atelier-dev.mjs)
+atelier.local.json
 # Notes personnelles locales (consignes d'agent propres a une personne, notes de travail)
 CLAUDE.local.md
 /notes-perso/

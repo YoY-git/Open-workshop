@@ -1,7 +1,9 @@
 name: Site et tests
 
-# Open Workshop : a chaque mise a jour de main, publie l'editeur sur GitHub Pages (Settings > Pages > Source :
-# GitHub Actions) et lance les tests unitaires (job separe : un test lent ne bloque pas la publication).
+# Open Workshop : a chaque mise a jour de main, verifie (types, tests, dont la compatibilite des plans enregistres)
+# puis publie l'editeur sur GitHub Pages (Settings > Pages > Source : GitHub Actions). Pas de publication si un test
+# echoue : les plans des utilisateurs vivent dans leur navigateur, une version cassee les toucherait tous.
+# Procedure complete : docs/publier.md.
 on:
   push:
     branches: [main]
@@ -32,7 +34,8 @@ jobs:
           NODE_ENV: production
           NPM_CONFIG_INCLUDE: dev
       - run: npm run check
-      - run: npx vitest run
+      # Deux fils : evite les depassements de delai des tests lourds sur les petites machines de GitHub.
+      - run: npx vitest run --maxWorkers=2
 
   build:
     runs-on: ubuntu-latest
@@ -56,7 +59,7 @@ jobs:
 
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: build
+    needs: [build, tests]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
