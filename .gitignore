@@ -16,8 +16,10 @@ firebase-debug.log
 .DS_Store
 Thumbs.db
 
-# Claude Code (personal)
-.claude/
+# Claude Code (personal), except the shared settings and hooks
+.claude/*
+!.claude/settings.json
+!.claude/hooks/
 .vscode/
 
 # Env
