@@ -77,6 +77,16 @@ export async function answerAgentRequest(req: Pick<AgentRequest, 'kind' | 'args'
 }
 
 /**
+ * Atelier : corps du message `saved` qui alimente le miroir. Juste apres une sauvegarde, il reprend le JSON qu'elle vient
+ * d'ecrire (un projet de plusieurs Mo n'est pas re-serialise sur le fil principal) ; meme contenu que
+ * JSON.stringify({ tab, project }). Voir ATELIER_HOOKS.md.
+ */
+export function savedMessage(tab: string, project: Project): string | { tab: string; project: Project } {
+  const raw = localStore.savedJson?.(project);
+  return raw === undefined ? { tab, project } : `{"tab":${JSON.stringify(tab)},"project":${raw}}`;
+}
+
+/**
  * Tab side of the local agent bridge (docs/agent-bridge.md). In `npm run dev` the editor connects to the dev server,
  * answers agent requests against the open project — reads, and edits applied as one Undo step each — and reports
  * completed saves (mirrored to a folder when the server has OPENPLAN3D_MIRROR_DIR). Inactive in production builds.
@@ -85,7 +95,8 @@ export function startAgentBridge(): () => void {
   if (!dev || typeof window === 'undefined' || typeof EventSource === 'undefined') return () => {};
   const tab = (crypto.randomUUID?.() ?? `${Date.now()}${Math.random()}`).replace(/[^A-Za-z0-9]/g, '').slice(0, 32);
   const post = (path: string, body: unknown) =>
-    fetch(`${base}/agent-bridge/${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).catch(() => {});
+    fetch(`${base}/agent-bridge/${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: typeof body === 'string' ? body : JSON.stringify(body) }).catch(() => {});
+  const postSaved = (project: Project) => post('saved', savedMessage(tab, project));
   let source: EventSource | null = null;
   let lastProjectId: string | null | undefined;
   const hello = () => post('reply', { tab, hello: true, projectId: get(currentProject)?.id ?? null });
@@ -133,7 +144,7 @@ export function startAgentBridge(): () => void {
   const stopSave = saveState.subscribe((state) => {
     if (state === 'saved' && previous !== 'saved' && source) {
       const p = get(currentProject);
-      if (p) void post('saved', { tab, project: p });
+      if (p) void postSaved(p);
     }
     previous = state;
   });

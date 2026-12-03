@@ -87,6 +87,9 @@ Guide complet : `docs/releve-photo.md`. Outils Python lances avec `uv` (https://
 
 ## Limites connues
 
-- Chaque meuble atelier embarque son modele (GLB) dans le projet : un salon de ~75 objets detailles pese ~16 Mo, et
-  la sauvegarde automatique fige l'ecran une fraction de seconde apres chaque modification.
+- Chaque meuble atelier embarque son modele (GLB) dans le projet : un salon de ~75 objets detailles pese ~8 Mo (16 Mo
+  avant le format de modele 2). Le GLB est compacte (`src/lib/atelier/glb.ts` : pieces planes sans normales, une maille
+  par materiau) et la finesse des courbes suit leur taille (`src/lib/atelier/tessellation.ts`). Changer l'un ou l'autre :
+  incrementer `MODEL_FORMAT` (`src/lib/atelier/hash.ts`), les modeles de chaque projet se regenerent a son ouverture.
+  Poids des modeles d'un plan : `ATELIER_PLAN=plans/<id>.json npx vitest run tests/atelier/glbWeight.test.ts`.
 - 256 modeles par projet au plus ; un modele refuse ne s'affiche qu'en erreur dans l'onglet Atelier.
